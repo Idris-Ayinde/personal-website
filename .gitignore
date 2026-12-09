@@ -3,3 +3,6 @@
 
 # Resume source (contains private contact details)
 *.pdf
+
+# Local Claude Code settings and agents (CLAUDE.md is committed so PR reviews see it)
+.claude/
