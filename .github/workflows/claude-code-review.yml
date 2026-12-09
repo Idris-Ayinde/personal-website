@@ -2,13 +2,12 @@ name: Claude Code Review
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
-    # Optional: Only run on specific file changes
-    # paths:
-    #   - "src/**/*.ts"
-    #   - "src/**/*.tsx"
-    #   - "src/**/*.js"
-    #   - "src/**/*.jsx"
+    types: [opened, ready_for_review, reopened]
+    # Only review changes to site code, not docs or workflow files
+    paths:
+      - "**/*.html"
+      - "**/*.css"
+      - "**/*.js"
 
 jobs:
   claude-review:
