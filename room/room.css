@@ -1,0 +1,102 @@
+/* Entry room: the 3D room around the page, and the desktop shown on its monitor. */
+
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+
+/* ---------------------------------------------------------------- room */
+
+:root { color-scheme: dark; --ink: #e9e6df; --night: #000; --site-bg: #fbf9f4; }
+@media (prefers-color-scheme: dark) { :root { --site-bg: #171614; } }
+
+html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden; color: var(--ink); font: 15px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+html[lang="en"] [data-lang="fr"],
+html[lang="fr"] [data-lang="en"] { display: none !important; }
+
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none; opacity: 0; transition: opacity 1.4s ease; }
+#gl.drag { cursor: grabbing; }
+body.ready #gl { opacity: 1; }
+
+#load { position: fixed; left: 50%; top: 50%; width: 160px; height: 2px; margin: -1px 0 0 -80px; background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden; transition: opacity .6s; }
+#load::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform .2s; }
+body.ready #load { opacity: 0; pointer-events: none; }
+
+.room-ui { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 2; font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .02em; }
+
+#skip { left: max(20px, env(safe-area-inset-left, 0px)); color: rgba(233, 230, 223, .72); text-decoration: none; transition: color .15s; }
+#skip::after { content: "\2192"; margin-left: .4em; }
+#skip:hover { color: #fff; }
+#skip:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+
+.room-ui.lang-toggle { right: max(20px, env(safe-area-inset-right, 0px)); background: none; border: 1px solid rgba(233, 230, 223, .3); border-radius: 999px; padding: 3px 11px; color: rgba(233, 230, 223, .72); cursor: pointer; }
+.room-ui.lang-toggle:hover { color: #fff; border-color: rgba(233, 230, 223, .6); }
+.room-ui.lang-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.room-ui.lang-toggle[hidden] { display: none; }
+
+#hint { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); color: rgba(233, 230, 223, .7); font-size: 13px; letter-spacing: .02em; opacity: 0; transition: opacity .8s; pointer-events: none; white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+#hint.on { opacity: 1; }
+
+/* the site's own background, faded in once the camera is inside the screen */
+#fade { position: fixed; inset: 0; z-index: 3; background: var(--site-bg); opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+#fade.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { #gl, #hint, #load, #fade { transition: none; } }
+
+/* ---------------------------------------------------------------- desktop on the monitor (1280 x 720) */
+
+#page {
+  --dk-paper: #fbf9f4;
+  --dk-dim: rgba(251, 249, 244, .66);
+  --dk-green: #8cc4b0;
+  --dk-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --dk-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  color: var(--dk-paper);
+  font: 500 24px/1.3 var(--dk-sans);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  background:
+    radial-gradient(640px 460px at 26% 58%, rgba(255, 214, 160, .20), transparent 70%),
+    radial-gradient(520px 380px at 86% 20%, rgba(140, 196, 176, .16), transparent 70%),
+    linear-gradient(160deg, #2f5d50 0%, #1d3d34 46%, #0f211c 100%);
+}
+#page *, #page *::before, #page *::after { box-sizing: border-box; }
+#page :focus { outline: none; }
+#page :focus-visible { outline: 4px solid var(--dk-green); outline-offset: 4px; }
+
+#page .dk-bar {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 56px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+  background: rgba(8, 18, 15, .55); border-bottom: 1px solid rgba(251, 249, 244, .10);
+  font-size: 23px; font-weight: 600;
+}
+#page .dk-name { display: flex; align-items: center; gap: 12px; letter-spacing: -.2px; }
+#page .dk-dot { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--dk-green); box-shadow: 0 0 14px rgba(140, 196, 176, .9); }
+#page .dk-clock { color: var(--dk-dim); font-variant-numeric: tabular-nums; }
+
+#page .dk-hello { position: absolute; left: 72px; top: 196px; width: 600px; }
+#page .dk-title { margin: 0; font: 600 92px/1.0 var(--dk-serif); letter-spacing: -2px; }
+#page .dk-sub { margin: 22px 0 0; font-size: 30px; line-height: 1.35; color: var(--dk-dim); }
+
+#page .dk-files {
+  position: absolute; right: 64px; top: 112px;
+  display: grid; grid-template-columns: repeat(2, 200px); gap: 28px 24px;
+  margin: 0; padding: 0; list-style: none;
+}
+#page .dk-file {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  width: 200px; padding: 16px 8px 14px; border-radius: 18px;
+  color: var(--dk-paper); text-decoration: none; text-align: center;
+}
+#page .dk-file:hover { background: rgba(251, 249, 244, .14); }
+#page .dk-file:active { background: rgba(251, 249, 244, .22); }
+#page .dk-file svg { display: block; width: 112px; height: 132px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
+#page .dk-label { font-size: 25px; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+#page .dk-file:hover .dk-label, #page .dk-file:focus-visible .dk-label { color: #fff; }

@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal website: plain static HTML/CSS/JS with no build step, no package manager, no tests, and no linter. To preview, open `index.html` in a browser (or run `python3 -m http.server` from the repo root and visit http://localhost:8000).
+Personal website: plain static HTML/CSS/JS with no build step, no package manager, no tests, and no linter. To preview, run `python3 -m http.server` from the repo root and visit http://localhost:8000 (the entry room loads its light maps with `fetch`, so it does not work from `file://`; the other pages can still be opened directly).
 
-Pages: `index.html` (home: bio, projects, experience summary, links), `moat-finder.html` (project write-up), `experience.html` (full experience, education, skills). All share `style.css` and `lang.js`.
+Pages: `index.html` (the entry room, see below), `home.html` (home: bio, projects, experience summary, links), `moat-finder.html` (project write-up), `experience.html` (full experience, education, skills). The content pages share `style.css`; every page, the room included, uses `lang.js`.
 
 ## Architecture
 
@@ -33,7 +33,18 @@ The `<meta name="theme-color">` tags in each page's `<head>` repeat the light an
 
 ### Home-page status line
 
-`index.html` ends with an inline script that alternates the status text between a French and an English phrase using a typing effect, and updates the element's `lang` attribute as it goes. The `phrases` array in that script must match the initial text in `#status-text`.
+`home.html` ends with an inline script that alternates the status text between a French and an English phrase using a typing effect, and updates the element's `lang` attribute as it goes. The `phrases` array in that script must match the initial text in `#status-text`.
+
+### Entry room (`index.html` and `room/`)
+
+`index.html` is a 3D room (adapted from the "Lit room" artifact) whose monitor shows a live HTML desktop. The desktop is the `#page` element inside `<canvas id="gl" layoutsubtree>`; the browser paints it into a WebGL texture (HTML-in-Canvas, Chrome and Edge 157+ only) and the room is relit from it on every repaint, so the desktop's colours light the room.
+
+- The check at the top of `<head>` sends phones and browsers without HTML-in-Canvas straight to `home.html` before anything heavy loads; `<noscript>` does the same. The room scripts are only added when that check passes, and the runtime also goes to `home.html` if WebGL2 is missing or loading fails.
+- `room/scene.js` (geometry and shaders), `room/light-data.js` plus `room/light/*.webp` (baked light maps), and `room/runtime.js` (rendering, camera, input) come from the artifact and should rarely change. `room/runtime.js` adds `LRRoom.enter()` (zoom into the screen) and `LRRoom.reset()` (after Back restores the page from the cache).
+- `room/desktop.js` and the `#page` markup in `index.html` are the desktop: clicking a `.dk-file` zooms in, fades to the site background and loads the page; a file with `target="_blank"` opens in a new tab with no zoom. Esc and the "Skip to site" link go to `home.html`. Elements on the desktop that should be hit-tested during calibration carry `data-hit`.
+- The desktop is 1280 x 720 page pixels and is seen small, so keep its text large. Labels are bilingual with `data-lang` like the rest of the site; `room/room.css` carries its own copy of the language rule because the room does not load `style.css`.
+- The room page is always dark, so its `theme-color` is `#000000` rather than the site's `--bg` values.
+- Test hooks from the artifact still work, e.g. `?test` and `window.__lr`.
 
 ## Repo notes
 
