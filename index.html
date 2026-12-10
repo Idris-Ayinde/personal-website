@@ -3,259 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf9f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
   <title>Idris Ayinde</title>
   <meta name="description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232f5d50'/><text x='50' y='67' font-family='Georgia,serif' font-size='52' text-anchor='middle' fill='%23fbf9f4'>IA</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <noscript><meta http-equiv="refresh" content="0; url=home.html"></noscript>
+  <script>
+  // The room needs HTML-in-Canvas (Chrome and Edge 157 or newer) and a computer.
+  // Everyone else goes straight to the site, before anything heavy loads.
+  (function () {
+    var ok = false;
+    try {
+      var cp = HTMLCanvasElement.prototype, c = document.createElement('canvas');
+      c.setAttribute('content', 'drawable');
+      var markup = c.content === 'drawable' || 'layoutSubtree' in cp;
+      var paint = 'requestPaint' in cp || 'onpaint' in cp;
+      var gl2 = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+      var draw = !!gl2 && ('texElementSubImage2D' in gl2 || 'texElementImage2D' in gl2);
+      var ua = navigator.userAgent;
+      var phone = /iPhone|iPad|iPod|Android|Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      ok = (markup || paint) && draw && !phone;
+    } catch (e) {}
+    window.ROOM_OK = ok;
+    if (!ok) location.replace('home.html');
+  })();
+  </script>
   <script src="lang.js"></script>
+  <link rel="stylesheet" href="room/room.css">
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <a class="name" href="index.html">Idris Ayinde</a>
-      <nav>
-        <a href="moat-finder.html">Moat Finder</a>
-        <a href="experience.html"><span data-lang="en">Experience</span><span data-lang="fr">Expérience</span></a>
-        <button class="lang-toggle" type="button" hidden>FR</button>
-      </nav>
-    </header>
+<a id="skip" class="room-ui" href="home.html"><span data-lang="en">Skip to site</span><span data-lang="fr">Aller au site</span></a>
 
-    <main>
-      <p class="status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span><strong><span data-lang="en">Status:</span><span data-lang="fr">Statut&nbsp;:</span></strong> <span id="status-text" lang="fr">en train de jouer avec les LLM et les réseaux de neurones artificiels</span><span class="cursor" aria-hidden="true">▍</span></span>
-      </p>
-
-      <!-- English -->
-      <div data-lang="en">
-        <section class="bio">
-          <p>
-            I'm a data engineer with a background in building scalable data
-            platforms at Royal Bank of Canada. As a Senior Data Engineer there, I
-            developed pipelines feeding Grafana and Elasticsearch, and contributed to
-            the design and development of GAIA, an SRE automation platform that
-            significantly reduced manual operational work across teams. Now I'm focused
-            on building LLM-powered applications and deepening my understanding of
-            neural networks and large language models.
-          </p>
-          <details>
-            <summary>More</summary>
-            <p>
-              At RBC I architected Airflow pipelines that stream data into
-              Elasticsearch for real-time analytics, and hardened a high-volume
-              event pipeline with Kafka so outages no longer meant lost data.
-            </p>
-            <p>
-              I studied Computer Science at Toronto Metropolitan University
-              (B.Sc. 2024, Dean's List).
-            </p>
-          </details>
-        </section>
-
-        <section>
-          <h2>Projects</h2>
-          <ul class="entries">
-            <li>
-              <a class="entry-title" href="moat-finder.html">Moat Finder: a Buffett-style stock screener</a><span class="tag">Completed</span>
-              <span class="entry-desc">Screens the S&amp;P 500 and S&amp;P/TSX Composite and scores each stock against Buffett's principles. It shows the top 10 per sector with plain-English explanations.</span>
-              <span class="entry-meta">Python · Streamlit · SEC EDGAR · <a href="https://moat-finder.streamlit.app/">Live app</a> · <a href="https://github.com/Idris-Ayinde/moat-finder">GitHub</a></span>
-            </li>
-            <li>
-              <a class="entry-title" href="https://github.com/Idris-Ayinde/machine-learning">Word embeddings and LLMs</a><span class="tag">In progress</span>
-              <span class="entry-desc">Experiments from what I'm learning about neural networks and LLMs. The first one loads GloVe word embeddings and projects them to 2D with PCA, showing how related words cluster together, the same idea behind an LLM's embedding layer.</span>
-              <span class="entry-meta">Python · gensim · scikit-learn · <a href="https://github.com/Idris-Ayinde/machine-learning">GitHub</a></span>
-            </li>
-            <li>
-              <span class="entry-title">GAIA: SRE automation platform</span>
-              <span class="entry-desc">Contributed to the design and development of this platform at RBC. It automates Windows system remediation, IIS certificate renewals, and service account password rotations, substantially reducing manual SRE workload across teams.</span>
-              <span class="entry-meta">Royal Bank of Canada · 2024–2025</span>
-            </li>
-            <li>
-              <span class="entry-title">Medical records analysis: clustering and association rule mining</span>
-              <span class="entry-desc">Used Apriori and K-means on large medical record datasets. The analysis found a clear relationship between patient age and cholesterol levels.</span>
-              <span class="entry-meta">Python · 2022</span>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Experience</h2>
-          <ul class="entries">
-            <li>
-              <span class="entry-title">Senior Data Engineer, Royal Bank of Canada</span>
-              <span class="entry-meta">May 2024 – Nov. 2025</span>
-            </li>
-            <li>
-              <span class="entry-title">Data Engineer Intern, Royal Bank of Canada</span>
-              <span class="entry-meta">Jan. 2023 – Aug. 2023</span>
-            </li>
-            <li>
-              <span class="entry-title">Technical Systems Analyst Intern, Royal Bank of Canada</span>
-              <span class="entry-meta">May 2022 – Dec. 2022</span>
-            </li>
-          </ul>
-          <p style="margin-top: 20px;"><a href="experience.html">Full experience and skills →</a></p>
-        </section>
-
-        <section>
-          <h2>Education</h2>
-          <ul class="entries">
-            <li>
-              <span class="entry-title">B.Sc. Computer Science, Toronto Metropolitan University</span>
-              <span class="entry-meta">2024 · GPA 3.87/4.33 · Dean's List</span>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Elsewhere</h2>
-          <ul class="links">
-            <li><a href="https://github.com/Idris-Ayinde">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/ru-idris-ayinde/">LinkedIn</a></li>
-          </ul>
-        </section>
-      </div>
-
-      <!-- Français -->
-      <div data-lang="fr">
-        <section class="bio">
-          <p>
-            Je suis ingénieur de données, avec une expérience dans la création de
-            plateformes de données évolutives à la Banque Royale du Canada. En tant
-            qu'ingénieur de données principal, j'y ai développé des pipelines
-            alimentant Grafana et Elasticsearch. J'ai aussi contribué à la
-            conception et au développement de GAIA, une plateforme
-            d'automatisation SRE qui a considérablement réduit le travail
-            opérationnel manuel de plusieurs équipes. Aujourd'hui, je me consacre au développement d'applications
-            propulsées par les LLM et à l'approfondissement de ma compréhension
-            des réseaux de neurones et des grands modèles de langage.
-          </p>
-          <details>
-            <summary>Plus</summary>
-            <p>
-              Chez RBC, j'ai conçu l'architecture de pipelines Airflow qui
-              diffusent des données en continu vers Elasticsearch pour l'analytique
-              en temps réel, et j'ai renforcé un pipeline d'événements à haut
-              volume avec Kafka afin que les pannes n'entraînent plus de perte de
-              données.
-            </p>
-            <p>
-              J'ai étudié l'informatique à la Toronto Metropolitan University
-              (B.Sc. 2024, liste d'honneur du doyen).
-            </p>
-          </details>
-        </section>
-
-        <section>
-          <h2>Projets</h2>
-          <ul class="entries">
-            <li>
-              <a class="entry-title" href="moat-finder.html">Moat Finder&nbsp;: un outil de sélection d'actions inspiré de Buffett</a><span class="tag">Terminé</span>
-              <span class="entry-desc">Analyse le S&amp;P 500 et l'indice composé S&amp;P/TSX et note chaque action selon les principes de Buffett. Affiche les 10 meilleures par secteur, avec des explications simples (en anglais).</span>
-              <span class="entry-meta">Python · Streamlit · SEC EDGAR · <a href="https://moat-finder.streamlit.app/">Application en ligne</a> · <a href="https://github.com/Idris-Ayinde/moat-finder">GitHub</a></span>
-            </li>
-            <li>
-              <a class="entry-title" href="https://github.com/Idris-Ayinde/machine-learning">Plongements lexicaux et LLM</a><span class="tag">En cours</span>
-              <span class="entry-desc">Expériences tirées de mon apprentissage des réseaux de neurones et des LLM. La première charge les plongements lexicaux GloVe et les projette en 2D par ACP, montrant comment les mots apparentés se regroupent, le même principe que la couche de plongement d'un LLM.</span>
-              <span class="entry-meta">Python · gensim · scikit-learn · <a href="https://github.com/Idris-Ayinde/machine-learning">GitHub</a></span>
-            </li>
-            <li>
-              <span class="entry-title">GAIA&nbsp;: plateforme d'automatisation SRE</span>
-              <span class="entry-desc">Contribution à la conception et au développement de cette plateforme chez RBC. Elle automatise la remédiation des systèmes Windows, le renouvellement des certificats IIS et la rotation des mots de passe des comptes de service, réduisant considérablement la charge de travail SRE manuelle de plusieurs équipes.</span>
-              <span class="entry-meta">Banque Royale du Canada · 2024–2025</span>
-            </li>
-            <li>
-              <span class="entry-title">Analyse de dossiers médicaux&nbsp;: partitionnement et règles d'association</span>
-              <span class="entry-desc">Application d'Apriori et des k-moyennes à de grands jeux de données médicales, révélant un lien net entre l'âge des patients et leur taux de cholestérol.</span>
-              <span class="entry-meta">Python · 2022</span>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Expérience</h2>
-          <ul class="entries">
-            <li>
-              <span class="entry-title">Ingénieur de données principal, Banque Royale du Canada</span>
-              <span class="entry-meta">mai 2024 – nov. 2025</span>
-            </li>
-            <li>
-              <span class="entry-title">Stagiaire en ingénierie des données, Banque Royale du Canada</span>
-              <span class="entry-meta">janv. 2023 – août 2023</span>
-            </li>
-            <li>
-              <span class="entry-title">Stagiaire analyste en systèmes techniques, Banque Royale du Canada</span>
-              <span class="entry-meta">mai 2022 – déc. 2022</span>
-            </li>
-          </ul>
-          <p style="margin-top: 20px;"><a href="experience.html">Expérience complète et compétences →</a></p>
-        </section>
-
-        <section>
-          <h2>Formation</h2>
-          <ul class="entries">
-            <li>
-              <span class="entry-title">B.Sc. en informatique, Toronto Metropolitan University</span>
-              <span class="entry-meta">2024 · Moyenne 3,87/4,33 · Liste d'honneur du doyen</span>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Ailleurs</h2>
-          <ul class="links">
-            <li><a href="https://github.com/Idris-Ayinde">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/ru-idris-ayinde/">LinkedIn</a></li>
-          </ul>
-        </section>
-      </div>
-    </main>
-
-    <footer>© 2026 Idris Ayinde</footer>
+<canvas id="gl" content="drawable" layoutsubtree><div id="page" drawable>
+  <header class="dk-bar">
+    <span class="dk-name"><i class="dk-dot" aria-hidden="true"></i>Idris Ayinde</span>
+    <span class="dk-clock" aria-hidden="true"></span>
+  </header>
+  <div class="dk-hello">
+    <h1 class="dk-title">Idris Ayinde</h1>
+    <p class="dk-sub">
+      <span data-lang="en">Data engineer. Click a file to open it.</span>
+      <span data-lang="fr">Ingénieur de données. Cliquez sur un fichier pour l'ouvrir.</span>
+    </p>
   </div>
+  <ul class="dk-files">
+    <li>
+      <a class="dk-file" href="home.html" data-hit>
+        <svg viewBox="0 0 112 132" aria-hidden="true"><path d="M8 6h64l32 32v86a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fbf9f4"/><path d="M72 6v28a4 4 0 0 0 4 4h28z" fill="#d9d3c4"/><g fill="#9c968a"><rect x="20" y="52" width="72" height="6" rx="3"/><rect x="20" y="68" width="64" height="6" rx="3"/><rect x="20" y="84" width="72" height="6" rx="3"/><rect x="20" y="100" width="44" height="6" rx="3"/></g></svg>
+        <span class="dk-label"><span data-lang="en">about.txt</span><span data-lang="fr">a-propos.txt</span></span>
+      </a>
+    </li>
+    <li>
+      <a class="dk-file" href="moat-finder.html" data-hit>
+        <svg viewBox="0 0 112 132" aria-hidden="true"><rect x="6" y="16" width="100" height="100" rx="24" fill="#fbf9f4"/><g fill="#2f5d50"><rect x="24" y="72" width="14" height="26" rx="3"/><rect x="42" y="58" width="14" height="40" rx="3"/><rect x="60" y="44" width="14" height="54" rx="3"/><rect x="78" y="32" width="14" height="66" rx="3"/></g></svg>
+        <span class="dk-label">moat-finder</span>
+      </a>
+    </li>
+    <li>
+      <a class="dk-file" href="experience.html" data-hit>
+        <svg viewBox="0 0 112 132" aria-hidden="true"><path d="M8 6h64l32 32v86a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fbf9f4"/><path d="M72 6v28a4 4 0 0 0 4 4h28z" fill="#d9d3c4"/><rect x="4" y="74" width="68" height="30" rx="4" fill="#c4452f"/><text x="38" y="96" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" font-weight="700" fill="#fff">PDF</text><g fill="#9c968a"><rect x="20" y="48" width="64" height="6" rx="3"/><rect x="20" y="112" width="52" height="6" rx="3"/></g></svg>
+        <span class="dk-label"><span data-lang="en">experience.pdf</span><span data-lang="fr">experience.pdf</span></span>
+      </a>
+    </li>
+    <li>
+      <a class="dk-file" href="https://github.com/Idris-Ayinde" target="_blank" rel="noopener" data-hit>
+        <svg viewBox="0 0 112 132" aria-hidden="true"><path d="M4 30a6 6 0 0 1 6-6h30l10 10h52a6 6 0 0 1 6 6v74a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#8cc4b0"/><path d="M4 46h104v68a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#b4dccd"/><path d="M46 96l20-20M52 76h14v14" fill="none" stroke="#1d3d34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="dk-label">GitHub</span>
+      </a>
+    </li>
+  </ul>
+</div></canvas>
 
-  <script>
-    // Alternate the status line between French and English with a typing effect.
-    (function () {
-      var el = document.getElementById("status-text");
-      var phrases = [
-        { lang: "fr", text: "en train de jouer avec les LLM et les réseaux de neurones artificiels" },
-        { lang: "en", text: "playing with LLMs and artificial neural networks" }
-      ];
-      var HOLD = 4000, DELETE_SPEED = 20, TYPE_SPEED = 45;
-      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var i = 0;
+<div id="load" role="progressbar" aria-label="Loading"></div>
+<div id="hint">
+  <span data-lang="en">Drag to look around. Click a file on the screen to open it.</span>
+  <span data-lang="fr">Faites glisser pour regarder autour. Cliquez sur un fichier à l'écran pour l'ouvrir.</span>
+</div>
+<button class="lang-toggle room-ui" type="button" hidden>FR</button>
+<div id="fade" aria-hidden="true"></div>
 
-      function next() {
-        i = (i + 1) % phrases.length;
-        var phrase = phrases[i];
-
-        if (reduceMotion) {
-          el.lang = phrase.lang;
-          el.textContent = phrase.text;
-          setTimeout(next, HOLD);
-          return;
-        }
-
-        (function erase() {
-          if (el.textContent.length > 0) {
-            el.textContent = el.textContent.slice(0, -1);
-            setTimeout(erase, DELETE_SPEED);
-            return;
-          }
-          el.lang = phrase.lang;
-          var n = 0;
-          (function type() {
-            el.textContent = phrase.text.slice(0, ++n);
-            setTimeout(n < phrase.text.length ? type : next, n < phrase.text.length ? TYPE_SPEED : HOLD);
-          })();
-        })();
-      }
-
-      setTimeout(next, HOLD);
-    })();
-  </script>
+<script>
+// Load the room only where it can run (see the check in <head>).
+if (window.ROOM_OK) {
+  ['room/scene.js', 'room/light-data.js', 'room/desktop.js', 'room/runtime.js'].forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    document.body.appendChild(s);
+  });
+}
+</script>
 </body>
 </html>
