@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal website: plain static HTML/CSS/JS with no build step, no package manager, no tests, and no linter. To preview, run `python3 -m http.server` from the repo root and visit http://localhost:8000 (the landing page loads ES modules through an import map, so it does not work from `file://`; the other pages can still be opened directly).
 
-Pages: `index.html` (the landing page, see below), `home.html` (about: bio, projects, experience summary, links; also the text version of the landing page), `projects.html` (projects with key figures), `experience.html` (experience timeline, education, skills), `moat-finder.html` (project write-up). The content pages share `style.css` and `latent.js`; the content pages also use `lang.js` (the landing page is English only).
+Pages: `index.html` (the landing page, see below), `home.html` (about: bio, projects, experience summary, links; also the text version of the landing page), `projects.html` (projects with key figures), `experience.html` (experience timeline, education, skills), `moat-finder.html` (project write-up). The content pages share `style.css` and `latent.js`; every page, the landing page included, uses `lang.js`.
 
 ## Architecture
 
@@ -19,7 +19,7 @@ Every page holds its full content twice, in a `<div data-lang="en">` block and a
 - The page title is switched from the `data-title-en` / `data-title-fr` attributes on `<html>`.
 - The `.lang-toggle` button in the header starts `hidden` and is shown by `lang.js`, so it never appears without JS.
 
-**Any content change has to be made in both the English and French blocks.** The one exception is the landing page (`index.html`), which is English only by choice and does not load `lang.js`. French copy uses French typography: a non-breaking space before `:` (`&nbsp;:`), French date formats (`mai 2024`), and decimal commas (`3,87`). French text about Idris uses masculine forms (`ingénieur`, `animateur`).
+**Any content change has to be made in both the English and French blocks.** French copy uses French typography: a non-breaking space before `:` (`&nbsp;:`), French date formats (`mai 2024`), and decimal commas (`3,87`). French text about Idris uses masculine forms (`ingénieur`, `animateur`).
 
 ### Shared page shell
 
@@ -47,8 +47,8 @@ Shared building blocks: `.eyebrow` (mono path above an `h1`), `.lede`; `.index` 
 
 - `landing/html-layer.js` is the HTML-in-Canvas bridge. In Chrome and Edge with HTML-in-Canvas the browser paints `#face` into a WebGL texture and hit tests it where it is drawn; everywhere else the same element is laid over the scene with a CSS `matrix3d`, so it works in any WebGL2 browser. Elements that should be hit-tested during calibration carry `data-hit`.
 - `landing/landing.js` is the scene, timeline, terminal and input; `landing/landing.css` styles the face and the corner controls. three.js r160 and the addons it uses are vendored in `vendor/three/` and loaded through the import map in `index.html`.
-- The face is seen small, so keep its text large, and check that it still fits in both languages after any copy change: `?audit` logs the overflow of the panel and of the face (both must be 0). The `.go` links under the about text lead to the content pages; links with `data-go` play a short push-in and fade before loading the page.
-- The landing page is English only: no `data-lang` blocks, no language toggle, no `lang.js`. The typed "who" line is `WHO` in `landing.js`.
+- The face is seen small, so keep its text large, and check that it still fits in both languages after any copy change: `?audit` logs the overflow of the panel and of the face for `en` and `fr` (all must be 0). The `.go` links under the about text lead to the content pages; links with `data-go` play a short push-in and fade before loading the page.
+- The typed "who" line is in `WHO` in `landing.js` (English and French); terminal replies take `[English, French]` pairs. Labels in the markup are bilingual with `data-lang`; `landing/landing.css` carries its own copy of the language rule because the landing page does not load `style.css`.
 - Without WebGL2 (or if the scripts fail to load, or without JS) the page goes to `home.html`. After the opening has played once in a visit (`sessionStorage`), the page starts at the finished terminal.
 - The landing page is always dark, so its `theme-color` is `#000000`.
 - Test hooks: `?t=<seconds>` (jump in time, no fade), `?intro` (replay the opening), `?fallback` (force the CSS fallback), `?debug` (log the HTML-in-Canvas mode and show it on screen), `?cmd=<command>`, `?audit`, and `window.__render(seconds)`.

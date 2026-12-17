@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="Idris Ayinde" data-title-fr="Idris Ayinde">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,21 +14,24 @@
   </script>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="landing/landing.css">
+  <script src="lang.js"></script>
 </head>
 <body>
-<a id="text" class="ui" href="home.html">Text version of the site</a>
+<a id="text" class="ui" href="home.html"><span data-lang="en">Text version of the site</span><span data-lang="fr">Version texte du site</span></a>
 
 <canvas id="gl">
   <div id="face">
     <h1 class="big" aria-label="Hello world"><span id="typed"></span><span class="cur" id="cur"></span></h1>
     <p class="who" id="who"></p>
     <div class="panel">
-      <h2 class="ch"><span>I</span>The dawn</h2>
-      <p>At RBC, I built data pipelines with Airflow, Kafka and Snowflake.</p>
-      <p>Lately I've been taking my data engineering work toward machine learning.</p>
+      <h2 class="ch"><span>I</span><span data-lang="en">The dawn</span><span data-lang="fr">L'aube</span></h2>
+      <p data-lang="en">At RBC, I built data pipelines with Airflow, Kafka and Snowflake.</p>
+      <p data-lang="en">Lately I've been taking my data engineering work toward machine learning.</p>
+      <p data-lang="fr">Chez RBC, j'ai construit des pipelines de données avec Airflow, Kafka et Snowflake.</p>
+      <p data-lang="fr">Je me tourne désormais vers l'apprentissage automatique.</p>
       <nav class="go" aria-label="Site">
-        <a class="main" href="experience.html" data-go data-hit>experience<span class="k" aria-hidden="true">&#9656;</span></a>
-        <a class="main" href="projects.html" data-go data-hit>projects<span class="k" aria-hidden="true">&#9656;</span></a>
+        <a class="main" href="experience.html" data-go data-hit><span data-lang="en">experience</span><span data-lang="fr">expérience</span><span class="k" aria-hidden="true">&#9656;</span></a>
+        <a class="main" href="projects.html" data-go data-hit><span data-lang="en">projects</span><span data-lang="fr">projets</span><span class="k" aria-hidden="true">&#9656;</span></a>
         <a href="https://github.com/Idris-Ayinde" target="_blank" rel="noopener" data-hit>github<span class="k" aria-hidden="true">&#8599;</span></a>
         <a href="https://www.linkedin.com/in/ru-idris-ayinde/" target="_blank" rel="noopener" data-hit>linkedin<span class="k" aria-hidden="true">&#8599;</span></a>
       </nav>
@@ -40,8 +43,9 @@
   </div>
 </canvas>
 
-<button id="skip" class="ui" type="button">Skip intro</button>
-<div id="hint" class="ui off">Drag to orbit, scroll to zoom, or type help</div>
+<button id="skip" class="ui" type="button"><span data-lang="en">Skip intro</span><span data-lang="fr">Passer l'intro</span></button>
+<button class="lang-toggle ui" type="button" hidden>FR</button>
+<div id="hint" class="ui off"><span data-lang="en">Drag to orbit, scroll to zoom, or type help</span><span data-lang="fr">Faites glisser pour tourner, défilez pour zoomer, ou tapez aide</span></div>
 
 <script src="landing/html-layer.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>

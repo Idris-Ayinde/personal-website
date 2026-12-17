@@ -342,38 +342,46 @@ function size(){
 addEventListener('resize', size); size();
 
 
+/* ---------- language ---------- */
+const root = document.documentElement;
+const fr = () => root.lang === 'fr';
+const pick = v => Array.isArray(v) ? v[fr() ? 1 : 0] : v;
+
 /* ---------- the terminal line ---------- */
 const cmd = document.getElementById('cmd'), cmdv = document.getElementById('cmdv'), out = document.getElementById('out'), cur2 = document.getElementById('cur2');
-let lastCmd = '', typedAt = -9;
+let lastCmd = '', typedAt = -9, said = null;
+// text and strong may be one string, or [English, French]
 function say(text, strong){
+  said = [text, strong];
   out.textContent = '';
-  const s = strong || '', x = text || '';
+  const s = pick(strong || ''), x = pick(text || '');
   if (s) { const b = document.createElement('b'); b.textContent = s; out.append(b, x ? ' ' + x : ''); } else out.textContent = x;
 }
 const PAGES = {
-  'projects.html': ['projects', 'project'],
-  'experience.html': ['experience', 'work', 'cv', 'resume', 'jobs'],
-  'home.html': ['about', 'about.txt', 'home']
+  'projects.html': ['projects', 'projets', 'missions', 'project', 'projet'],
+  'experience.html': ['experience', 'expérience', 'work', 'travail', 'cv', 'resume', 'résumé', 'jobs'],
+  'home.html': ['about', 'à propos', 'a propos', 'apropos', 'about.txt', 'home', 'accueil']
 };
 const LINKS = {github:'https://github.com/Idris-Ayinde', linkedin:'https://www.linkedin.com/in/ru-idris-ayinde/'};
 const EGGS = [
-  [/^open the pod ?bay doors?/, "Sorry, visitor. I'm afraid I can't do that."],
+  [/^open the pod ?bay doors?/, ["Sorry, visitor. I'm afraid I can't do that.", "Désolé, visiteur. J'ai bien peur de ne pas pouvoir faire ça."]],
+  [/^(ouvre|ouvrez) les portes/, ["Sorry, visitor. I'm afraid I can't do that.", "Désolé, visiteur. J'ai bien peur de ne pas pouvoir faire ça."]],
   [/^daisy/, 'Daisy, Daisy, give me your answer, do...'],
-  [/^hal\b/, 'No one here by that name.'],
-  [/^sudo\b/, 'Permission denied. Nice try.'],
-  [/^(hi|hello|hey)\b/, 'Hello, world.']
+  [/^hal\b/, ['No one here by that name.', "Personne ici ne porte ce nom."]],
+  [/^sudo\b/, ['Permission denied. Nice try.', 'Permission refusée. Bien essayé.']],
+  [/^(hi|hello|hey|bonjour|salut|allo|allô)\b/, ['Hello, world.', 'Bonjour, le monde.']]
 ];
 function run(raw){
   const c = raw.trim().toLowerCase().replace(/\s+/g, ' ');
   cmd.value = ''; cmdv.textContent = '';
   if (!c) return;
   lastCmd = c;
-  const target = c.replace(/^(open|cd|cat)\s+/, '').replace(/\/$/, '');
-  for (const [href, names] of Object.entries(PAGES)) if (names.includes(target)) { say('opening ' + target + '...'); return leave(href); }
-  if (LINKS[target]) { say('opening ' + target + ' in a new tab.'); window.open(LINKS[target], '_blank', 'noopener'); return; }
-  if (c === 'help' || c === '?') return say('projects, experience, about, github, linkedin', 'try:');
-  if (c === 'ls') return say('projects/  experience/  about.txt  github  linkedin');
-  if (c === 'whoami') return say('A visitor. Welcome aboard.');
+  const target = c.replace(/^(open|cd|cat|ouvrir|ouvre)\s+/, '').replace(/\/$/, '');
+  for (const [href, names] of Object.entries(PAGES)) if (names.includes(target)) { say(['opening ' + target + '...', 'ouverture de ' + target + '...']); return leave(href); }
+  if (LINKS[target]) { say(['opening ' + target + ' in a new tab.', 'ouverture de ' + target + ' dans un nouvel onglet.']); window.open(LINKS[target], '_blank', 'noopener'); return; }
+  if (c === 'help' || c === 'aide' || c === '?') return say(['projects, experience, about, github, linkedin', 'projets, expérience, à propos, github, linkedin'], ['try:', 'essayez\u00a0:']);
+  if (c === 'ls') return say(['projects/  experience/  about.txt  github  linkedin', 'projets/  expérience/  about.txt  github  linkedin']);
+  if (c === 'whoami') return say(['A visitor. Welcome aboard.', 'Un visiteur. Bienvenue à bord.']);
   if (c === 'clear') return say('');
   for (const [re, line] of EGGS) if (re.test(c)) return say(line);
   say([`${c.slice(0, 18)}: command not found. Type help.`, `${c.slice(0, 18)}\u00a0: commande introuvable. Tapez aide.`]);
@@ -443,9 +451,9 @@ function showHint(){ if (!touched) { hint.classList.remove('off'); setTimeout(()
 const KEYS = [.34,.24,.3,.26,.38,.64,.25,.31,.22,.29];
 const OPEN = 4.2;   // the opening shot, before HELLO WORLD
 const KT = []; { let a = 1.3 + OPEN; for (const k of KEYS) { a += k; KT.push(a); } }
-const WHO = "I'm <b>Idris Ayinde</b>.\nData engineer,\nnow exploring Neural Nets\nand Model Optimization.";
+const WHO = ["I'm <b>Idris Ayinde</b>.\nData engineer,\nnow exploring Neural Nets\nand Model Optimization.", "Je suis <b>Idris Ayinde</b>.\nIngénieur de données,\nj'explore les réseaux de\nneurones et l'optimisation\nde modèles."];
 const plain = s => s.replace(/<[^>]+>/g, '');
-const WHO_LEN = plain(WHO).length;
+const WHO_LEN = Math.max(...WHO.map(s => plain(s).length));
 const WHO_T0 = KT[9] + .9, WHO_CPS = 38, MENU_T = WHO_T0 + WHO_LEN/WHO_CPS + .5;
 const ease = x => (x = Math.min(1, Math.max(0, x)), x*x*(3-2*x));
 function typedHTML(src, n){ // first n visible characters, keeping the <b> tags intact
@@ -458,6 +466,8 @@ function typedHTML(src, n){ // first n visible characters, keeping the <b> tags 
 }
 let state = {hello:-1, who:-1, menu:false, cur:null, cur2:null};
 function skipIntro(){ if (!state.menu) t = Math.max(t, MENU_T + 2.6); }
+// switching language retypes the visible text in the other language
+new MutationObserver(() => { state.who = -1; if (said) say(...said); H.request(); }).observe(root, {attributes:true, attributeFilter:['lang']});
 document.fonts && document.fonts.ready.then(() => H.request());
 
 const look = new THREE.Vector3(), _pA = new THREE.Vector3(), _lA = new THREE.Vector3(), _lB = new THREE.Vector3();
@@ -467,7 +477,7 @@ function update(t, dt){
   const T = reduce ? 99 : t;
   let n = 0, last = -9; for (let i = 0; i < 10; i++) if (T >= KT[i]) { n = i+1; last = KT[i]; }
   if (n !== state.hello) { state.hello = n; const s = 'HELLOWORLD'.slice(0, n); typedEl.textContent = s.slice(0,5) + (n > 5 ? '\n' + s.slice(5) : ''); }
-  const who = WHO;
+  const who = WHO[fr() ? 1 : 0];
   const w = T < WHO_T0 ? 0 : Math.min(plain(who).length, Math.floor((T - WHO_T0)*WHO_CPS));
   if (w !== state.who) { state.who = w; whoEl.innerHTML = typedHTML(who, w); if (T - WHO_T0 < WHO_LEN/WHO_CPS) last = Math.max(last, T); }
   if (T >= MENU_T && !state.menu) { state.menu = true; face.classList.add('menu'); skipBtn.hidden = true; showHint(); }
@@ -557,10 +567,11 @@ function loop(now){
 // test hooks: ?t=seconds, ?intro, ?debug, ?fallback, ?cmd=..., ?audit
 if (DEBUG) { const m = document.createElement('div'); m.id = 'mode'; m.className = 'ui'; m.textContent = H.live ? 'HTML-in-Canvas: live' : 'HTML-in-Canvas unavailable: CSS fallback'; document.body.append(m); }
 if (Q.has('cmd')) setTimeout(() => { t = Math.max(t, MENU_T + 3); requestAnimationFrame(() => run(Q.get('cmd'))); }, 0);
-if (Q.has('audit')) document.fonts.ready.then(() => {   // does the face fit? both numbers must be 0
-  const panel = face.querySelector('.panel');
+if (Q.has('audit')) document.fonts.ready.then(() => {   // does the face fit, in both languages?
+  const panel = face.querySelector('.panel'), res = [], was = root.lang;
   face.classList.add('menu');
-  console.info('AUDIT ' + (panel.scrollHeight - panel.clientHeight) + '/' + (face.scrollHeight - face.clientHeight));
+  for (const lg of ['en', 'fr']) { root.lang = lg; res.push(lg + ':' + (panel.scrollHeight - panel.clientHeight) + '/' + (face.scrollHeight - face.clientHeight)); }
+  root.lang = was; console.info('AUDIT ' + res.join(' '));
 });
 window.__render = sec => { t = sec; update(sec, 1/60); composer.render(); };
 requestAnimationFrame(loop);
