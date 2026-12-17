@@ -55,5 +55,6 @@ Shared building blocks: `.eyebrow` (mono path above an `h1`), `.lede`; `.index` 
 
 ## Repo notes
 
+- `vendor/` (three.js r160) and `fonts/` hold unmodified third-party files with their licences. Don't edit or review them; update them only by replacing them with another release.
 - `*.pdf` is gitignored on purpose: the resume PDF in the working directory contains private contact details and must never be committed.
 - Changes go to `main` via pull requests from feature branches. `.github/workflows/claude-code-review.yml` runs an automated Claude review on every PR, and `claude.yml` responds to `@claude` mentions in issues and PRs.
