@@ -3,14 +3,11 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, ready_for_review, reopened]
-    # Only PRs into main
-    branches: [main]
-    # Only review changes to site code, not docs, workflow files or vendored third-party code
+    # Only review changes to site code, not docs or workflow files
     paths:
       - "**/*.html"
       - "**/*.css"
       - "**/*.js"
-      - "!vendor/**"
 
 jobs:
   claude-review:
@@ -42,8 +39,6 @@ jobs:
           plugins: 'code-review@claude-code-plugins'
           prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
           claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
-          # Print the reviewer's messages in the job log, so a review that stops early can be diagnosed
-          show_full_output: true
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
 
