@@ -3,7 +3,9 @@
 @font-face { font-family: "JetBrains Mono"; src: url(../fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jost"; src: url(../fonts/jost-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
-/* The landing page is in English only (the content pages it links to are bilingual). */
+/* The landing page doesn't load style.css, so it carries its own copy of the language rule. */
+html[lang="en"] [data-lang="fr"],
+html[lang="fr"] [data-lang="en"] { display: none !important; }
 
 :root { color-scheme: dark; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
@@ -16,7 +18,9 @@ body.drag { cursor: grabbing; }
 #skip[hidden] { display: none; }
 #text { left: 16px; top: 12px; padding: 12px 16px; text-decoration: none; background: #000; transform: translateY(-200%); }
 #text:focus { transform: none; }
-#skip:hover, #skip:focus-visible, #text:focus-visible { opacity: 1; outline: 1px solid #cfd8ff; outline-offset: -6px; }
+.lang-toggle { right: 16px; top: 12px; min-width: 44px; min-height: 44px; padding: 0 12px; background: none; border: 0; opacity: .55; cursor: pointer; }
+.lang-toggle[hidden] { display: none; }
+#skip:hover, #skip:focus-visible, .lang-toggle:hover, .lang-toggle:focus-visible, #text:focus-visible { opacity: 1; outline: 1px solid #cfd8ff; outline-offset: -6px; }
 #hint { left: 0; right: 0; bottom: 22px; text-align: center; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; opacity: .5; pointer-events: none; transition: opacity 1.4s; }
 #hint.off { opacity: 0; }
 #mode { right: 20px; bottom: 22px; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; opacity: .35; pointer-events: none; }
