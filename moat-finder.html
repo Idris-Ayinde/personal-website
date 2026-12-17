@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf9f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#05070c">
   <title>Moat Finder · Idris Ayinde</title>
   <meta name="description" content="Moat Finder screens the S&P 500 and TSX against Warren Buffett's investing principles and explains every pick in plain English.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232f5d50'/><text x='50' y='67' font-family='Georgia,serif' font-size='52' text-anchor='middle' fill='%23fbf9f4'>IA</text></svg>">
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="lang.js"></script>
+  <script src="latent.js" defer></script>
 </head>
-<body>
+<body data-latent="moat">
   <div class="page">
     <header class="site-header">
-      <a class="name" href="home.html">Idris Ayinde</a>
+      <a class="name" href="index.html">Idris Ayinde</a>
       <nav>
-        <a href="moat-finder.html" aria-current="page">Moat Finder</a>
+        <a href="home.html"><span data-lang="en">About</span><span data-lang="fr">À propos</span></a>
+        <a href="projects.html"><span data-lang="en">Projects</span><span data-lang="fr">Projets</span></a>
         <a href="experience.html"><span data-lang="en">Experience</span><span data-lang="fr">Expérience</span></a>
         <button class="lang-toggle" type="button" hidden>FR</button>
       </nav>
@@ -25,6 +27,7 @@
     <main class="article">
       <!-- English -->
       <div data-lang="en">
+        <p class="eyebrow">~/projects/moat-finder</p>
         <h1>Moat Finder</h1>
         <div class="article-meta">
           A Buffett-style stock screener for the USA and Canada · Completed ·
@@ -123,6 +126,7 @@
 
       <!-- Français -->
       <div data-lang="fr">
+        <p class="eyebrow">~/projects/moat-finder</p>
         <h1>Moat Finder</h1>
         <div class="article-meta">
           Un outil de sélection d'actions inspiré de Buffett pour les États-Unis et le Canada · Terminé ·
@@ -227,7 +231,7 @@
       </div>
     </main>
 
-    <footer>© 2026 Idris Ayinde · <a href="home.html"><span data-lang="en">Home</span><span data-lang="fr">Accueil</span></a></footer>
+    <footer>© 2026 Idris Ayinde · <a href="https://github.com/Idris-Ayinde">GitHub</a> · <a href="https://www.linkedin.com/in/ru-idris-ayinde/">LinkedIn</a></footer>
   </div>
 </body>
 </html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="Projects · Idris Ayinde" data-title-fr="Projets · Idris Ayinde">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070c">
+  <title>Projects · Idris Ayinde</title>
+  <meta name="description" content="Projects by Idris Ayinde: Moat Finder, a Buffett-style stock screener; word embedding experiments; GAIA, an SRE automation platform at RBC; and medical records analysis.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232f5d50'/><text x='50' y='67' font-family='Georgia,serif' font-size='52' text-anchor='middle' fill='%23fbf9f4'>IA</text></svg>">
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
+  <script src="latent.js" defer></script>
+</head>
+<body data-latent="projects">
+  <div class="page">
+    <header class="site-header">
+      <a class="name" href="index.html">Idris Ayinde</a>
+      <nav>
+        <a href="home.html"><span data-lang="en">About</span><span data-lang="fr">À propos</span></a>
+        <a href="projects.html" aria-current="page"><span data-lang="en">Projects</span><span data-lang="fr">Projets</span></a>
+        <a href="experience.html"><span data-lang="en">Experience</span><span data-lang="fr">Expérience</span></a>
+        <button class="lang-toggle" type="button" hidden>FR</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- English -->
+      <div data-lang="en">
+        <p class="eyebrow">~/projects</p>
+        <h1>Projects</h1>
+        <p class="lede">Things I've built on my own and at RBC, from a stock screener to an SRE automation platform.</p>
+
+        <ol class="index">
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">01</span>
+              <h2 class="item-title"><a href="moat-finder.html">Moat Finder</a></h2>
+              <span class="item-status">Completed</span>
+            </div>
+            <p class="item-lede">A Buffett-style stock screener for the S&amp;P&nbsp;500 and the S&amp;P/TSX Composite that explains every pick in plain English.</p>
+            <dl class="figures">
+              <div><dt>score for every company</dt><dd>0–100</dd></div>
+              <div><dt>of financial history</dt><dd>10 yrs</dd></div>
+              <div><dt>per sector, per country</dt><dd>Top 10</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Scores durable advantage, debt, pricing power, steady earnings and margin of safety.</li>
+              <li>Values each stock with a 10-year discounted cash flow model.</li>
+              <li>Cross-checks Yahoo Finance, SEC EDGAR, Google Finance and Finviz, and flags where they disagree.</li>
+              <li>A rule-based chat assistant answers questions about the results, with no AI model or API keys.</li>
+            </ul>
+            <p class="item-meta">Python · Streamlit · pandas · SEC EDGAR</p>
+            <p class="item-links"><a href="moat-finder.html">Read the write-up →</a> <a href="https://moat-finder.streamlit.app/">Live app ↗</a> <a href="https://github.com/Idris-Ayinde/moat-finder">Source ↗</a></p>
+          </li>
+
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">02</span>
+              <h2 class="item-title">Word embeddings and LLMs</h2>
+              <span class="item-status">In progress</span>
+            </div>
+            <p class="item-lede">Experiments from what I'm learning about neural networks and large language models.</p>
+            <dl class="figures">
+              <div><dt>word embeddings</dt><dd>GloVe</dd></div>
+              <div><dt>after a PCA projection</dt><dd>2D</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Loads GloVe word embeddings with gensim.</li>
+              <li>Projects them to 2D with PCA, so related words visibly cluster together.</li>
+              <li>The same idea as the embedding layer at the start of an LLM.</li>
+            </ul>
+            <p class="item-meta">Python · gensim · scikit-learn</p>
+            <p class="item-links"><a href="https://github.com/Idris-Ayinde/machine-learning">Source on GitHub ↗</a></p>
+          </li>
+
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">03</span>
+              <h2 class="item-title">GAIA: SRE automation platform</h2>
+              <span class="item-status">RBC · 2024–25</span>
+            </div>
+            <p class="item-lede">An SRE automation platform I helped design and build at Royal Bank of Canada.</p>
+            <dl class="figures">
+              <div><dt>less manual SRE work</dt><dd>40%+</dd></div>
+              <div><dt>routine jobs automated</dt><dd>3</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Remediates Windows systems.</li>
+              <li>Renews IIS certificates.</li>
+              <li>Rotates service account passwords.</li>
+              <li>Lowered operating costs for several teams.</li>
+            </ul>
+            <p class="item-meta">Royal Bank of Canada · 2024–2025</p>
+          </li>
+
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">04</span>
+              <h2 class="item-title">Medical records analysis</h2>
+              <span class="item-status">2022</span>
+            </div>
+            <p class="item-lede">Clustering and association rule mining on large medical record datasets.</p>
+            <dl class="figures">
+              <div><dt>clustering</dt><dd>K-means</dd></div>
+              <div><dt>association rules</dt><dd>Apriori</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Found a clear relationship between patient age and cholesterol levels.</li>
+            </ul>
+            <p class="item-meta">Python · 2022</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Français -->
+      <div data-lang="fr">
+        <p class="eyebrow">~/projets</p>
+        <h1>Projets</h1>
+        <p class="lede">Ce que j'ai construit seul et chez RBC, d'un outil de sélection d'actions à une plateforme d'automatisation SRE.</p>
+
+        <ol class="index">
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">01</span>
+              <h2 class="item-title"><a href="moat-finder.html">Moat Finder</a></h2>
+              <span class="item-status">Terminé</span>
+            </div>
+            <p class="item-lede">Un outil de sélection d'actions inspiré de Buffett pour le S&amp;P&nbsp;500 et l'indice composé S&amp;P/TSX, qui explique chaque choix en langage clair.</p>
+            <dl class="figures">
+              <div><dt>note pour chaque société</dt><dd>0–100</dd></div>
+              <div><dt>d'historique financier</dt><dd>10&nbsp;ans</dd></div>
+              <div><dt>par secteur et par pays</dt><dd>Top&nbsp;10</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Note l'avantage durable, l'endettement, le pouvoir de fixation des prix, la régularité des bénéfices et la marge de sécurité.</li>
+              <li>Évalue chaque action avec un modèle de flux de trésorerie actualisés sur 10&nbsp;ans.</li>
+              <li>Recoupe Yahoo Finance, SEC EDGAR, Google Finance et Finviz, et signale leurs écarts.</li>
+              <li>Un assistant de clavardage à base de règles répond aux questions sur les résultats, sans modèle d'IA ni clé d'API.</li>
+            </ul>
+            <p class="item-meta">Python · Streamlit · pandas · SEC EDGAR</p>
+            <p class="item-links"><a href="moat-finder.html">Lire la présentation →</a> <a href="https://moat-finder.streamlit.app/">Application en ligne ↗</a> <a href="https://github.com/Idris-Ayinde/moat-finder">Code source ↗</a></p>
+          </li>
+
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">02</span>
+              <h2 class="item-title">Plongements lexicaux et LLM</h2>
+              <span class="item-status">En cours</span>
+            </div>
+            <p class="item-lede">Des expériences tirées de mon apprentissage des réseaux de neurones et des grands modèles de langage.</p>
+            <dl class="figures">
+              <div><dt>plongements lexicaux</dt><dd>GloVe</dd></div>
+              <div><dt>après une projection par ACP</dt><dd>2D</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Charge les plongements lexicaux GloVe avec gensim.</li>
+              <li>Les projette en 2D par ACP, si bien que les mots apparentés se regroupent visiblement.</li>
+              <li>Le même principe que la couche de plongement au début d'un LLM.</li>
+            </ul>
+            <p class="item-meta">Python · gensim · scikit-learn</p>
+            <p class="item-links"><a href="https://github.com/Idris-Ayinde/machine-learning">Code source sur GitHub ↗</a></p>
+          </li>
+
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">03</span>
+              <h2 class="item-title">GAIA&nbsp;: plateforme d'automatisation SRE</h2>
+              <span class="item-status">RBC · 2024–2025</span>
+            </div>
+            <p class="item-lede">Une plateforme d'automatisation SRE que j'ai contribué à concevoir et à développer à la Banque Royale du Canada.</p>
+            <dl class="figures">
+              <div><dt>de travail SRE manuel en moins</dt><dd>&gt;&nbsp;40&nbsp;%</dd></div>
+              <div><dt>tâches courantes automatisées</dt><dd>3</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Remédiation des systèmes Windows.</li>
+              <li>Renouvellement des certificats IIS.</li>
+              <li>Rotation des mots de passe des comptes de service.</li>
+              <li>Coûts d'exploitation réduits pour plusieurs équipes.</li>
+            </ul>
+            <p class="item-meta">Banque Royale du Canada · 2024–2025</p>
+          </li>
+
+          <li class="item">
+            <div class="item-head">
+              <span class="item-no">04</span>
+              <h2 class="item-title">Analyse de dossiers médicaux</h2>
+              <span class="item-status">2022</span>
+            </div>
+            <p class="item-lede">Partitionnement et extraction de règles d'association sur de grands jeux de données médicales.</p>
+            <dl class="figures">
+              <div><dt>partitionnement</dt><dd>k-moyennes</dd></div>
+              <div><dt>règles d'association</dt><dd>Apriori</dd></div>
+            </dl>
+            <ul class="points">
+              <li>A révélé un lien net entre l'âge des patients et leur taux de cholestérol.</li>
+            </ul>
+            <p class="item-meta">Python · 2022</p>
+          </li>
+        </ol>
+      </div>
+    </main>
+
+    <footer>© 2026 Idris Ayinde · <a href="https://github.com/Idris-Ayinde">GitHub</a> · <a href="https://www.linkedin.com/in/ru-idris-ayinde/">LinkedIn</a></footer>
+  </div>
+</body>
+</html>
