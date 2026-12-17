@@ -443,7 +443,7 @@ function showHint(){ if (!touched) { hint.classList.remove('off'); setTimeout(()
 const KEYS = [.34,.24,.3,.26,.38,.64,.25,.31,.22,.29];
 const OPEN = 4.2;   // the opening shot, before HELLO WORLD
 const KT = []; { let a = 1.3 + OPEN; for (const k of KEYS) { a += k; KT.push(a); } }
-const WHO = "I'm <b>Idris Ayinde</b>.\nData engineer,\nnow exploring LLMs.";
+const WHO = "I'm <b>Idris Ayinde</b>.\nData engineer,\nnow exploring Neural Nets\nand Model Optimization.";
 const plain = s => s.replace(/<[^>]+>/g, '');
 const WHO_LEN = plain(WHO).length;
 const WHO_T0 = KT[9] + .9, WHO_CPS = 38, MENU_T = WHO_T0 + WHO_LEN/WHO_CPS + .5;
