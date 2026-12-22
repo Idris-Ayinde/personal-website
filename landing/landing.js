@@ -10,6 +10,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {Water, Shafts, Meteor, Gate} from './effects.js';
 
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,11 +160,19 @@ S.add(slab);
 /* ---------- the face: the live page as an emissive screen ---------- */
 const faceMat = new THREE.ShaderMaterial({
   transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
-  uniforms:{map:{value:pageTex}, live:{value:0}, boost:{value:2.4}},
+  uniforms:{map:{value:pageTex}, live:{value:0}, boost:{value:2.4}, glitch:{value:0}, time:{value:0}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D map;uniform float live,boost;varying vec2 vUv;
-  void main(){vec3 c=live>.5?texture2D(map,vec2(vUv.x,1.-vUv.y)).rgb:vec3(0.);
-   gl_FragColor=vec4(pow(c,vec3(2.2))*boost,1.);}`
+  fragmentShader:`uniform sampler2D map;uniform float live,boost,glitch,time;varying vec2 vUv;
+  float h(float n){return fract(sin(n*91.7)*437.58);}
+  void main(){vec2 uv=vec2(vUv.x,1.-vUv.y);
+   // the picture tears for a moment when the terminal boots, runs a command or comes apart
+   float row=floor(uv.y*46.),tick=floor(time*24.);
+   uv.x+=(h(row+tick)-.5)*step(.62,h(row*1.7+tick*3.1))*glitch*.16;
+   float sp=glitch*.006;
+   vec3 c=vec3(0.);
+   if(live>.5&&uv.x>0.&&uv.x<1.)c=vec3(texture2D(map,uv+vec2(sp,0.)).r,texture2D(map,uv).g,texture2D(map,uv-vec2(sp,0.)).b);
+   float rb=(fract(uv.y+time*.09)-.5)*14.,roll=1.+.10*exp(-rb*rb);   // a faint band rolls down the tube
+   gl_FragColor=vec4(pow(c,vec3(2.2))*boost*roll,1.);}`
 });
 const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(TW, TH), faceMat);
 facePlane.position.set(0, TEXT_Y, D/2 + .004);
@@ -210,7 +219,8 @@ const groundShader = {
     color:{value:null}, tDiffuse:{value:null}, textureMatrix:{value:null},
     time:{value:0}, glow:{value:0}, glowCol:{value:new THREE.Vector3(1,.52,.2)},
     tp:{value:new THREE.Vector3(0,TEXT_Y,D/2)}, hb:{value:new THREE.Vector2(W/2,D/2)},
-    glowDir:{value:GLOW_DIR}, hor:{value:HOR}
+    glowDir:{value:GLOW_DIR}, hor:{value:HOR},
+    waves:{value:null}, wc:{value:new THREE.Vector4(0,0,1,1)}   // the water simulation: centre x, z, width, one texel
   },
   vertexShader:`uniform mat4 textureMatrix;varying vec4 vUv;varying vec3 vW;
   #include <common>
@@ -219,7 +229,7 @@ const groundShader = {
    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
   #include <logdepthbuf_vertex>
   }`,
-  fragmentShader:`uniform vec3 color,glowCol,tp,glowDir,hor;uniform vec2 hb;uniform sampler2D tDiffuse;uniform float time,glow;
+  fragmentShader:`uniform vec3 color,glowCol,tp,glowDir,hor;uniform vec2 hb;uniform sampler2D tDiffuse,waves;uniform vec4 wc;uniform float time,glow;
   varying vec4 vUv;varying vec3 vW;
   #include <logdepthbuf_pars_fragment>
   ${NOISE}
@@ -237,6 +247,10 @@ const groundShader = {
    float wet=clamp(.62+.6*(fbm2(p*.07+vec2(3.,1.))-.5)*2.,0.,1.);
    vec2 rp=vec2(fbm2(p*1.6+vec2(time*.07,0.)),fbm2(p*1.6+vec2(4.,time*.06)))-.5;
    rp+=(vec2(noise2(p*9.+time*.3),noise2(p*9.-time*.25+5.))-.5)*.12;
+   vec2 wu=(p-wc.xy)/wc.z+.5,we=vec2(wc.w,0.);
+   float wm=smoothstep(.5,.4,max(abs(wu.x-.5),abs(wu.y-.5)))*smoothstep(60.,14.,dist);
+   vec2 slope=vec2(texture2D(waves,wu+we).r-texture2D(waves,wu-we).r,texture2D(waves,wu+we.yx).r-texture2D(waves,wu-we.yx).r)*wm;
+   rp+=slope*14.;
    vec4 uv=vUv;uv.xy+=rp*.028*uv.w;
    vec3 refl=texture2DProj(tDiffuse,uv).rgb;
    float fres=.03+.97*pow(1.-clamp(V.y,0.,1.),5.);
@@ -246,6 +260,11 @@ const groundShader = {
    vec3 L=tp-vW;float ld=length(L);
    float front=smoothstep(-.1,.5,(vW.z-hb.y)/ld);
    col+=glowCol*glow*front*(2.4/(1.+ld*ld*.09))*.03*(1.-k*.55)*(1.+ridge);
+   // ripples catch the light of the face and of the sky
+   vec3 wn=normalize(vec3(-slope.x*7.,1.,-slope.y*7.)),wr=reflect(-V,wn);
+   col+=glowCol*glow*front*pow(max(dot(wr,L/ld),0.),26.)*min(1.,length(slope)*26.)*.55/(1.+ld*.10);
+   float crest=max(dot(slope,vec2(-.55,.84)),0.);   // moonlight on the side of each wave that faces it
+   col+=vec3(.34,.44,.66)*(crest*2.2+crest*crest*30.)*smoothstep(34.,8.,dist);
    vec2 q=abs(p)-hb;float sd=length(max(q,0.))+min(max(q.x,q.y),0.);
    col*=mix(.25,1.,smoothstep(0.,1.1,sd));
    vec3 vd=normalize(vW-cameraPosition);vec2 dxz=normalize(vd.xz);
@@ -262,6 +281,13 @@ const ground = new Reflector(new THREE.PlaneGeometry(900,900), {
 ground.rotation.x = -Math.PI/2;
 S.add(ground);
 const GU = ground.material.uniforms;
+const water = new Water(R, {n:coarse ? 320 : 512, span:30, center:new THREE.Vector2(0, 3), slab:new THREE.Vector2(W/2, D/2)});
+GU.wc.value.set(0, 3, 30, 1/water.n);
+
+/* ---------- a shooting star, and what is behind the face ---------- */
+const meteor = new Meteor(); if (!reduce) S.add(meteor);
+const gate = new Gate({half:W/2, height:SH, z:D/2}); S.add(gate);
+const GT = gate.material.uniforms;
 
 /* ---------- low mist ---------- */
 const mistMats = [];
@@ -316,15 +342,17 @@ const rt = new THREE.WebGLRenderTarget(16,16,{type:THREE.HalfFloatType, samples:
 const composer = new EffectComposer(R, rt);
 composer.addPass(new RenderPass(S, C));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256), .42, .12, .9));
+const shafts = new Shafts(); composer.addPass(shafts);
 composer.addPass(new OutputPass());
 const finish = new ShaderPass({
-  uniforms:{tDiffuse:{value:null}, time:{value:0}, fade:{value:0}, grain:{value:reduce?0:1}},
+  uniforms:{tDiffuse:{value:null}, time:{value:0}, fade:{value:0}, grain:{value:reduce?0:1}, rays:{value:null}, rayK:{value:0}, split:{value:.008}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D tDiffuse;uniform float time,fade,grain;varying vec2 vUv;
+  fragmentShader:`uniform sampler2D tDiffuse,rays;uniform float time,fade,grain,rayK,split;varying vec2 vUv;
   float h(vec2 p){p=fract(p*vec2(443.897,441.423));p+=dot(p,p+19.19);return fract(p.x*p.y);}
 
-  void main(){vec2 c=vUv-.5;float r2=dot(c,c);vec2 o=c*r2*.008;
+  void main(){vec2 c=vUv-.5;float r2=dot(c,c);vec2 o=c*r2*split;
    vec3 col=vec3(texture2D(tDiffuse,vUv+o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-o).b);
+   vec3 ray=1.-exp(-texture2D(rays,vUv).rgb*rayK);col+=ray*(1.-col);
    col*=mix(1.,1.-smoothstep(.12,.62,r2),.8);
    col+=(h(gl_FragCoord.xy*.013+fract(time*7.31))-.5)*.032*grain;
    gl_FragColor=vec4(max(col,0.)*fade,1.);}`
@@ -332,12 +360,13 @@ const finish = new ShaderPass({
 composer.addPass(finish);
 
 /* ---------- sizing ---------- */
-let asp = 1;
+let asp = 1, quality = 1;
+function setQuality(q){ quality = q; R.setPixelRatio(DPR*q); composer.setPixelRatio(DPR*q); starMat.uniforms.dpr.value = moteMat.uniforms.dpr.value = DPR*q; size(); }
 function size(){
   const w = innerWidth, h = innerHeight;
   R.setSize(w,h,false); composer.setSize(w,h);
   asp = C.aspect = w/h; C.updateProjectionMatrix();
-  ground.getRenderTarget().setSize(Math.round(w*DPR*.6), Math.round(h*DPR*.6));
+  ground.getRenderTarget().setSize(Math.round(w*DPR*quality*.6), Math.round(h*DPR*quality*.6));
 }
 addEventListener('resize', size); size();
 
@@ -371,24 +400,61 @@ const EGGS = [
   [/^sudo\b/, ['Permission denied. Nice try.', 'Permission refusée. Bien essayé.']],
   [/^(hi|hello|hey|bonjour|salut|allo|allô)\b/, ['Hello, world.', 'Bonjour, le monde.']]
 ];
+const GATE_WORDS = ['stargate', 'star gate', 'porte des étoiles', 'jupiter', 'warp'];
 function run(raw){
   const c = raw.trim().toLowerCase().replace(/\s+/g, ' ');
-  cmd.value = ''; cmdv.textContent = '';
+  cmd.value = ''; endLure(); cmdv.textContent = '';
   if (!c) return;
-  lastCmd = c;
+  lastCmd = c; glitch = .5; ripple(1);
   const target = c.replace(/^(open|cd|cat|ouvrir|ouvre)\s+/, '').replace(/\/$/, '');
   for (const [href, names] of Object.entries(PAGES)) if (names.includes(target)) { say(['opening ' + target + '...', 'ouverture de ' + target + '...']); return leave(href); }
+  if (GATE_WORDS.includes(target)) { lured(); say(["My God, it's full of stars.", "Mon Dieu, c'est plein d'étoiles."]); if (!reduce && !trip) trip = {href:null, t0:t, dur:8.5}; return; }
   if (LINKS[target]) { say(['opening ' + target + ' in a new tab.', 'ouverture de ' + target + ' dans un nouvel onglet.']); window.open(LINKS[target], '_blank', 'noopener'); return; }
-  if (c === 'help' || c === 'aide' || c === '?') return say(['projects, experience, about, github, linkedin', 'projets, expérience, à propos, github, linkedin'], ['try:', 'essayez\u00a0:']);
+  if (c === 'help' || c === 'aide' || c === '?') return say(['projects, experience, about, github, linkedin, stargate', 'projets, expérience, à propos, github, linkedin, stargate'], ['try:', 'essayez\u00a0:']);
   if (c === 'ls') return say(['projects/  experience/  about.txt  github  linkedin', 'projets/  expérience/  about.txt  github  linkedin']);
   if (c === 'whoami') return say(['A visitor. Welcome aboard.', 'Un visiteur. Bienvenue à bord.']);
   if (c === 'clear') return say('');
   for (const [re, line] of EGGS) if (re.test(c)) return say(line);
   say([`${c.slice(0, 18)}: command not found. Type help.`, `${c.slice(0, 18)}\u00a0: commande introuvable. Tapez aide.`]);
 }
-cmd.addEventListener('input', () => { cmdv.textContent = cmd.value; typedAt = t; });
+
+/* ---------- the invitation: left alone, the monolith types its own way in ---------- */
+// After a while with no input, a line of light flickers down the slab and the prompt slowly types "stargate" in dim
+// amber. Enter accepts it, and so does a tap on the line; any other key clears it. Once per visit.
+const LURE = 'stargate', LURE_AFTER = 10;   // seconds
+let idleAt = 0, lure = null, beckoned = reduce || !!sessionStorage.getItem('lured');
+function lured(){ beckoned = true; sessionStorage.setItem('lured', '1'); }
+function endLure(){ if (lure) { lure = null; face.classList.remove('lure'); cmdv.textContent = cmd.value; } }
+// runs every frame; returns how far the slab has cracked open
+function beckon(){
+  if (!lure) {
+    if (beckoned || !state.menu || trip || cmd.value || t - idleAt < LURE_AFTER || C.position.z < D/2 + 1) return 0;   // it waits until the face is in view
+    lured(); lure = {t0:t, n:0}; face.classList.add('lure');
+  }
+  const s = t - lure.t0, n = Math.min(LURE.length, Math.max(0, Math.floor((s - 1.8)/.19) + 1));
+  if (n !== lure.n) { lure.n = n; cmdv.textContent = LURE.slice(0, n); typedAt = t; ripple(.35); }
+  // it strains to open while the word is typed, then again every few seconds
+  const u = s < 3.6 ? s/3.6 : ((s - 3.6) % 7 - 5)/2;
+  return u <= 0 ? 0 : Math.sin(Math.PI*u)*(.62 + .38*Math.sin(s*8)*Math.sin(s*4.7))*.016;
+}
+const invited = () => lure && lure.n > 0 && !cmd.value;
+const lastPointer = [0, 0];
+for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown']) addEventListener(ev, e => {
+  // browsers repeat the last mouse position when the page changes under it: that is not someone moving
+  if (ev === 'pointermove') { if (Math.hypot(e.clientX - lastPointer[0], e.clientY - lastPointer[1]) < 2) return; lastPointer[0] = e.clientX; lastPointer[1] = e.clientY; }
+  idleAt = t;
+}, {capture:true, passive:true});
+{
+  // a finger has no Enter key: a tap on the line accepts, without bringing up the keyboard
+  const line = cmd.parentNode; let touch = false;
+  line.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
+  line.addEventListener('mousedown', e => { if (touch && invited()) e.preventDefault(); });
+  line.addEventListener('click', () => { if (touch && invited()) { cmd.blur(); run(LURE); } });
+}
+
+cmd.addEventListener('input', () => { endLure(); cmdv.textContent = cmd.value; typedAt = t; ripple(.45); });
 cmd.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); run(cmd.value); }
+  if (e.key === 'Enter') { e.preventDefault(); run(invited() ? LURE : cmd.value); }
   else if (e.key === 'ArrowUp' && lastCmd) { e.preventDefault(); cmd.value = cmdv.textContent = lastCmd; }
   else if (e.key === 'Escape') { cmd.value = cmdv.textContent = ''; cmd.blur(); }
   typedAt = t;
@@ -396,7 +462,10 @@ cmd.addEventListener('keydown', e => {
 // typing anywhere goes to the terminal; any key during the opening skips it
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (trip) { if (!e.repeat && t - trip.t0 > .2 && !/^(Tab|Shift)$/.test(e.key)) { e.preventDefault(); endTrip(); } return; }
   if (!state.menu) { if (e.key !== 'Tab') { e.preventDefault(); skipIntro(); } return; }
+  if (e.key === 'Enter' && invited() && document.activeElement === document.body) { e.preventDefault(); return run(LURE); }   // on a focused link, Enter is the link's
+  if (!/^(Enter|Tab|Shift)$/.test(e.key)) endLure();
   if (e.key.length === 1 && e.key !== ' ' && document.activeElement !== cmd && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) cmd.focus();
 });
 const skipBtn = document.getElementById('skip');
@@ -405,21 +474,43 @@ skipBtn.addEventListener('pointerdown', e => e.stopPropagation());
 if (reduce) skipBtn.hidden = true;
 for (const el of document.querySelectorAll('.ui')) el.addEventListener('pointerdown', e => e.stopPropagation());
 
-/* ---------- leaving for another page: a short push into the face, then fade out ---------- */
-let leaving = null;
+/* ---------- through the Star Gate ---------- */
+// The face splits along a line of light and the camera flies in. With an href the trip ends on that page, which
+// picks up the motion (see latent.js); without one (the stargate command) it comes back to the terminal.
+let trip = null;
 function leave(href){
-  if (leaving) return;
+  if (trip) return;
+  endLure();
   sessionStorage.setItem('monolith-seen', '1');
   if (reduce) { location.href = href; return; }
-  leaving = {href, t0:t};
+  const p = document.createElement('link'); p.rel = 'prefetch'; p.href = href; document.head.append(p);
+  // the full flight once per visit, a quicker one after that
+  trip = {href, t0:t, dur:sessionStorage.getItem('gate-seen') ? 1.15 : 2.1};
+  sessionStorage.setItem('gate-seen', '1');
 }
+function endTrip(){
+  if (trip.gone) return;
+  if (!trip.href) { trip = null; T0 = idleAt = t; glitch = 1; return; }
+  trip.gone = true;
+  sessionStorage.setItem('from-gate', '1');
+  location.href = trip.href;
+}
+// a second click or key press during the flight goes straight to the end
+addEventListener('pointerdown', () => {
+  if (!trip || t - trip.t0 <= .2) return;
+  endTrip();
+  // the click this press turns into has done its job: on a phone it would still land on a link of the returning face
+  const eat = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+  addEventListener('click', eat, {capture:true, once:true});
+  setTimeout(() => removeEventListener('click', eat, true), 700);
+});
 face.addEventListener('click', e => {
   const a = e.target.closest('a[data-go]');
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); leave(a.getAttribute('href'));
 });
 // coming back with the Back button restores this page from the cache, mid-fade
-addEventListener('pageshow', e => { if (e.persisted) { leaving = null; T0 = t; } });
+addEventListener('pageshow', e => { if (e.persisted) { trip = null; T0 = idleAt = t; } });
 
 /* ---------- input ---------- */
 let yaw = 0, pitch = .02, yawVel = 0, zoom = 1, drag = null, touched = false;
@@ -445,6 +536,26 @@ addEventListener('pointermove', e => {
 const up = e => { pts.delete(e.pointerId); if (!pts.size) { drag = null; document.body.classList.remove('drag'); } };
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
 addEventListener('wheel', e => { e.preventDefault(); zoom = THREE.MathUtils.clamp(zoom*Math.exp(e.deltaY*.0011), .6, 2.4); if (state.menu) hideHint(); }, {passive:false});
+// the pointer: the camera leans toward it, and it drags a wake through the water
+const lean = [0, 0], leanTo = [0, 0], ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), flat = new THREE.Plane(new THREE.Vector3(0,1,0), 0), hitP = new THREE.Vector3(), lastP = new THREE.Vector3(0,0,999);
+function onWater(e){
+  ndc.set(e.clientX/innerWidth*2 - 1, 1 - e.clientY/innerHeight*2); ray.setFromCamera(ndc, C);
+  if (!ray.ray.intersectPlane(flat, hitP) || hitP.distanceTo(C.position) > 26) return false;
+  const s = ray.ray, k = (D/2 - s.origin.z)/s.direction.z;   // not through the slab
+  return !(k > 0 && Math.abs(s.origin.x + s.direction.x*k) < W/2 && s.origin.y + s.direction.y*k > 0 && s.origin.y + s.direction.y*k < SH);
+}
+if (!reduce) {
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') { leanTo[0] = e.clientX/innerWidth*2 - 1; leanTo[1] = e.clientY/innerHeight*2 - 1; }
+    if (trip || !onWater(e)) return;
+    const m = hitP.distanceTo(lastP); if (m < .12) return;
+    if (m < 4) water.drop(hitP.x, hitP.z, -.09*Math.min(1, .3 + m), .2);
+    lastP.copy(hitP);
+  });
+  addEventListener('pointerdown', e => { if (!trip && onWater(e)) water.drop(hitP.x, hitP.z, -.6, .26); });
+}
+// a ring from the foot of the slab
+function ripple(k){ if (!reduce) for (const x of [-1.2, -.4, .4, 1.2]) water.drop(x, D/2 + .22, -.16*k, .2); }
 function showHint(){ if (!touched) { hint.classList.remove('off'); setTimeout(() => { touched = true; hint.classList.add('off'); }, 8000); } }
 
 /* ---------- timeline: HELLO WORLD, then who, then the about text and the way in ---------- */
@@ -471,16 +582,18 @@ new MutationObserver(() => { state.who = -1; if (said) say(...said); H.request()
 document.fonts && document.fonts.ready.then(() => H.request());
 
 const look = new THREE.Vector3(), _pA = new THREE.Vector3(), _lA = new THREE.Vector3(), _lB = new THREE.Vector3();
-const TAN = Math.tan(C.fov/2*DEG);
-let glowS = 0;
+const _sun = new THREE.Vector3(), TAN = Math.tan(C.fov/2*DEG);
+let glowS = 0, glitch = 0, drip = 0;
 function update(t, dt){
   const T = reduce ? 99 : t;
   let n = 0, last = -9; for (let i = 0; i < 10; i++) if (T >= KT[i]) { n = i+1; last = KT[i]; }
-  if (n !== state.hello) { state.hello = n; const s = 'HELLOWORLD'.slice(0, n); typedEl.textContent = s.slice(0,5) + (n > 5 ? '\n' + s.slice(5) : ''); }
+  if (n !== state.hello) { if (n > 0 && t - last < .3) ripple(1.5); state.hello = n; const s = 'HELLOWORLD'.slice(0, n); typedEl.textContent = s.slice(0,5) + (n > 5 ? '\n' + s.slice(5) : ''); }
   const who = WHO[fr() ? 1 : 0];
   const w = T < WHO_T0 ? 0 : Math.min(plain(who).length, Math.floor((T - WHO_T0)*WHO_CPS));
   if (w !== state.who) { state.who = w; whoEl.innerHTML = typedHTML(who, w); if (T - WHO_T0 < WHO_LEN/WHO_CPS) last = Math.max(last, T); }
-  if (T >= MENU_T && !state.menu) { state.menu = true; face.classList.add('menu'); skipBtn.hidden = true; showHint(); }
+  if (T >= MENU_T && !state.menu) { state.menu = true; face.classList.add('menu'); skipBtn.hidden = true; showHint(); glitch = 1; ripple(2); idleAt = t; }
+  if (gateAt && t > gateAt) { gateAt = 0; if (!trip) run(LURE); }
+  const slit = beckon();
   const since = T - last;
   const on = reduce || since < .5 || Math.floor(T*1.8) % 2 === 0;
   // once the terminal is up, the cursor moves down to its prompt
@@ -499,9 +612,29 @@ function update(t, dt){
   mistMats.forEach(m => { m.uniforms.time.value = tm; m.uniforms.glow.value = glowS; });
   moteMat.uniforms.time.value = tm; moteMat.uniforms.glow.value = glowS;
   finish.uniforms.time.value = t;
-  let fade = reduce ? 1 : ease((t - T0)/(T0 > 1 ? 1.2 : 2.6)), out = 0;
-  if (leaving) { out = ease((t - leaving.t0)/.75); fade *= 1 - out; if (out >= 1 && !leaving.gone) { leaving.gone = true; location.href = leaving.href; } }
-  finish.uniforms.fade.value = fade;
+  let fade = reduce ? 1 : ease((t - T0)/(T0 > 1 ? 1.2 : 2.6));
+  // the flight: x runs from 0 to 1, cam brings the camera to the face, then depth carries it inside
+  let x = 0, cam = 0, depth = 0, open = 0;
+  if (trip) {
+    const s = t - trip.t0, lead = trip.href ? trip.dur*.62 : 1.7;
+    x = Math.min(1, s/trip.dur); open = ease(s/(lead*.8)); cam = Math.pow(Math.min(1, s/lead), 2.6);
+    depth = Math.max(0, s - lead)*26;
+    fade *= 1 - ease((s - trip.dur + .4)/.4);
+    GT.travel.value = s*s*5 + s*8; GT.hue.value = trip.href ? .22 + s*.07 : s*.09;
+    GT.turn.value = trip.href ? 0 : Math.PI/2*ease((s - 4)/1.6);   // halfway through the long trip the walls become floor and ceiling
+    GT.gain.value = 1 + .35*x;
+  } else if (slit) { GT.travel.value = t*3; GT.hue.value = .25; GT.turn.value = 0; GT.gain.value = 1; }
+  document.body.classList.toggle('trip', !!trip);
+  GT.open.value = Math.max(open, slit); gate.visible = GT.open.value > 0;
+  finish.uniforms.fade.value = fade; finish.uniforms.split.value = .008 + .05*cam;
+  glitch = Math.max(0, glitch - dt*2.2);
+  faceMat.uniforms.glitch.value = reduce ? 0 : Math.max(glitch*glitch, open*1.2); faceMat.uniforms.time.value = tm;
+  faceMat.uniforms.boost.value *= 1 - ease(open*1.6);
+  if (!reduce) {
+    if (t > drip) { drip = t + 1.6 + Math.random()*2.6; water.drop((Math.random() - .5)*13, 1.5 + Math.random()*7, -.34, .17); }
+    water.step(dt); meteor.update(t, C, asp);
+  }
+  GU.waves.value = water.texture;
   sunMat.uniforms.time.value = tm;
   sun.position.copy(sky(800, (reduce ? 30.5 : THREE.MathUtils.lerp(20, 30.5, 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - .6)/5.4)), 3)))*DEG));
   sun.quaternion.copy(C.quaternion);
@@ -515,9 +648,11 @@ function update(t, dt){
   const wideD = (asp < .75 ? 21*Math.sqrt(.75/Math.max(asp,.4)) : 21)*(1 + .3*(1-intro));
   // close enough that the face fills most of the height, or most of the width on narrow screens
   const nearD = Math.max(TH/(THREE.MathUtils.lerp(.52, .8, tall)*2*TAN), TW/(.82*2*TAN*asp));
-  const d = THREE.MathUtils.lerp(wideD, nearD, near)*zoom*(1 - .4*out);
-  const a = yaw + THREE.MathUtils.lerp(.3, .1, near)*(1 - .7*tall) + (reduce ? 0 : THREE.MathUtils.lerp(.16, .06, near)*Math.sin(t*.045));
-  const p = pitch + (reduce ? 0 : .025*Math.sin(t*.07));
+  const d = THREE.MathUtils.lerp(wideD, nearD, near)*zoom;
+  for (let i = 0; i < 2; i++) lean[i] += (leanTo[i] - lean[i])*Math.min(1, dt*2.5);
+  let a = yaw + lean[0]*.045 + THREE.MathUtils.lerp(.3, .1, near)*(1 - .7*tall) + (reduce ? 0 : THREE.MathUtils.lerp(.16, .06, near)*Math.sin(t*.045));
+  a -= (a - 2*Math.PI*Math.round(a/(2*Math.PI)))*ease(cam*4);   // the flight starts from the front, wherever the camera was
+  const p = pitch + lean[1]*.012 + (reduce ? 0 : .025*Math.sin(t*.07));
   const eyeY = THREE.MathUtils.lerp(1.1, 1.25, near);
   C.position.set(Math.sin(a)*Math.cos(p)*d, eyeY + Math.sin(p)*d, Math.cos(a)*Math.cos(p)*d);
   _lB.set(0, THREE.MathUtils.lerp(1.6 + Math.sin(p)*d*.35, THREE.MathUtils.lerp(3.6, TEXT_Y, tall) + Math.sin(p)*d*.2, near), 0);
@@ -528,10 +663,17 @@ function update(t, dt){
     _pA.set(Math.sin(aA)*dA, .38, Math.cos(aA)*dA); _lA.set(0, 9.4 + t*.05, 0);
     C.position.lerp(_pA, wA); _lB.lerp(_lA, wA);
   }
+  if (cam > 0) { _pA.set(0, SH/2, D/2 - depth); C.position.lerp(_pA, cam); _lA.set(0, SH/2, -60 - depth); _lB.lerp(_lA, Math.min(1, cam*1.6)); }
+  const fov = 42 + 34*cam; if (C.fov !== fov) { C.fov = fov; C.updateProjectionMatrix(); }
   look.copy(_lB);
-  if (H.overlay) H.overlay.style.opacity = fade;
+  if (H.overlay) H.overlay.style.opacity = fade*(1 - ease(open*4));
   C.lookAt(look);
   C.updateMatrixWorld();
+  // the sun shafts start from where the sun is on screen
+  _sun.copy(sun.position).project(C);
+  const sunK = _sun.z < 1 ? 1 - ease((Math.max(Math.abs(_sun.x), Math.abs(_sun.y)) - 1)/.35) : 0;
+  shafts.strength = sunK*(1 - open)*(.25 + .75*sunMat.uniforms.k.value); shafts.aim(_sun.x*.5 + .5, _sun.y*.5 + .5);
+  finish.uniforms.rayK.value = shafts.strength*2.2; finish.uniforms.rays.value = shafts.texture;
 
   // hand the live texture to three, and tell the browser where the page is drawn
   if (L.tex) {
@@ -539,6 +681,7 @@ function update(t, dt){
     faceMat.uniforms.live.value = 1;
   }
   placeFace();
+  if (trip && x >= 1) endTrip();
 }
 
 const _vp = new THREE.Matrix4(), _v4 = new THREE.Vector4(), _n = new THREE.Vector3();
@@ -549,22 +692,41 @@ function placeFace(){
   const wp = (x,y) => new THREE.Vector3(x,y,0).applyMatrix4(facePlane.matrixWorld);
   const o = wp(-TW/2, TH/2), u = wp(TW/2, TH/2).sub(o).divideScalar(FW), v = wp(-TW/2, -TH/2).sub(o).divideScalar(FH);
   _n.set(0,0,1).transformDirection(facePlane.matrixWorld);
-  const facing = _n.dot(C.position.clone().sub(wp(0,0))) > .05;
+  const facing = !(trip && C.position.z < D/2 + .4) && _n.dot(C.position.clone().sub(wp(0,0))) > .05;
   H.place(L, facing ? H.fromClip(clip(o,1), clip(u,0), clip(v,0)) : null);
 }
 
 // Someone who has already seen the opening in this visit starts at the finished terminal.
 const Q = new URLSearchParams(location.search), DEBUG = Q.has('debug');
 let t = +(Q.get('t') || (sessionStorage.getItem('monolith-seen') && !Q.has('intro') ? MENU_T + 2.6 : 0)), T0 = Q.has('t') ? -9 : t, prev = performance.now();
+// ?stargate, the link to share: a moment with the monolith, then the long flight. The address is cleaned up so that
+// Back and Reload don't fly again.
+let gateAt = 0;
+if (Q.has('stargate')) {
+  t = T0 = MENU_T + 2.6; gateAt = t + 1.6;
+  const rest = new URLSearchParams(Q); rest.delete('stargate');
+  history.replaceState(null, '', location.pathname + (rest.size ? '?' + rest : '') + location.hash);
+}
 if (t >= MENU_T) skipBtn.hidden = true;
 const seen = () => { if (state.menu) sessionStorage.setItem('monolith-seen', '1'); };
 addEventListener('pagehide', seen);
+// If this machine can't keep up, draw fewer pixels: at most two steps down, never back up.
+let slow = 0, frames = 0, stalls = 0;
+function watch(ms){
+  stalls = ms > 120 ? stalls + 1 : 0;
+  if ((stalls && stalls < 4) || quality < .6) return;   // a few long frames are a hidden tab or a shader compiling; a run of them is a slow machine
+  frames++; slow += ms;
+  if (frames < 60 && slow < 2500) return;
+  if (slow/frames > 20.5) setQuality(quality*.76);
+  frames = slow = 0;
+}
 function loop(now){
+  watch(now - prev);
   const dt = Math.min(.05, Math.max(0, (now - prev)/1000)); prev = now; t += dt;   // a frame's timestamp can predate the last one
   update(t, dt); composer.render();
   requestAnimationFrame(loop);
 }
-// test hooks: ?t=seconds, ?intro, ?debug, ?fallback, ?cmd=..., ?audit
+// test hooks: ?t=seconds, ?intro, ?debug, ?fallback, ?cmd=..., ?audit, __render(seconds), __trip(href, seconds into it)
 if (DEBUG) { const m = document.createElement('div'); m.id = 'mode'; m.className = 'ui'; m.textContent = H.live ? 'HTML-in-Canvas: live' : 'HTML-in-Canvas unavailable: CSS fallback'; document.body.append(m); }
 if (Q.has('cmd')) setTimeout(() => { t = Math.max(t, MENU_T + 3); requestAnimationFrame(() => run(Q.get('cmd'))); }, 0);
 if (Q.has('audit')) document.fonts.ready.then(() => {   // does the face fit, in both languages?
@@ -573,5 +735,6 @@ if (Q.has('audit')) document.fonts.ready.then(() => {   // does the face fit, in
   for (const lg of ['en', 'fr']) { root.lang = lg; res.push(lg + ':' + (panel.scrollHeight - panel.clientHeight) + '/' + (face.scrollHeight - face.clientHeight)); }
   root.lang = was; console.info('AUDIT ' + res.join(' '));
 });
+window.__trip = (href, s) => { trip = {href, t0:t - s, dur:href ? 2.1 : 8.5, gone:true}; };
 window.__render = sec => { t = sec; update(sec, 1/60); composer.render(); };
 requestAnimationFrame(loop);

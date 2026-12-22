@@ -23,6 +23,11 @@ body.drag { cursor: grabbing; }
 #skip:hover, #skip:focus-visible, .lang-toggle:hover, .lang-toggle:focus-visible, #text:focus-visible { opacity: 1; outline: 1px solid #cfd8ff; outline-offset: -6px; }
 #hint { left: 0; right: 0; bottom: 22px; text-align: center; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; opacity: .5; pointer-events: none; transition: opacity 1.4s; }
 #hint.off { opacity: 0; }
+#hint .touch { display: none; }
+body.trip .ui { opacity: 0 !important; pointer-events: none; transition: opacity .3s; }
+/* a click during the flight skips it: it must not land on a link of the faded-out face */
+body.trip #face, body.trip #face * { pointer-events: none !important; }
+@media (hover: none) and (pointer: coarse) { #hint .touch { display: inline; } #hint .mouse { display: none; } }
 #mode { right: 20px; bottom: 22px; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; opacity: .35; pointer-events: none; }
 
 /* The slab's face: a real page, 660 x 1150 px. It is seen small, so its text is large. */
@@ -56,10 +61,15 @@ body.drag { cursor: grabbing; }
 #face .prompt { position: relative; display: flex; align-items: center; gap: 12px; font-size: 28px; line-height: 1; cursor: text; }
 #face .prompt .ps { color: var(--dim); }
 #face #cmdv { white-space: pre; color: #ffcf96; }
+/* the monolith's own typing (see the invitation in landing.js): dimmer than yours, and a bigger target to tap */
+#face.lure #cmdv { color: var(--dim); }
+#face.lure #cmd { top: -16px; bottom: -34px; }
 #face .cur2 { display: inline-block; width: .58em; height: 1em; background: var(--amber); margin-left: -8px; }
 #face .cur2.off { visibility: hidden; }
 #face #cmd { position: absolute; left: 0; top: -8px; bottom: -8px; right: 0; opacity: 0; font: inherit; border: 0; padding: 0; cursor: text; }
 
+/* pages cross-fade, as in style.css */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
