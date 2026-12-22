@@ -59,6 +59,9 @@ body.trip .ui { opacity: 0 !important; pointer-events: none; transition: opacity
 #face .prompt { position: relative; display: flex; align-items: center; gap: 12px; font-size: 28px; line-height: 1; cursor: text; }
 #face .prompt .ps { color: var(--dim); }
 #face #cmdv { white-space: pre; color: #ffcf96; }
+/* the monolith's own typing (see the invitation in landing.js): dimmer than yours, and a bigger target to tap */
+#face.lure #cmdv { color: var(--dim); }
+#face.lure #cmd { top: -16px; bottom: -34px; }
 #face .cur2 { display: inline-block; width: .58em; height: 1em; background: var(--amber); margin-left: -8px; }
 #face .cur2.off { visibility: hidden; }
 #face #cmd { position: absolute; left: 0; top: -8px; bottom: -8px; right: 0; opacity: 0; font: inherit; border: 0; padding: 0; cursor: text; }

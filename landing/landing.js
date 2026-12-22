@@ -403,12 +403,12 @@ const EGGS = [
 const GATE_WORDS = ['stargate', 'star gate', 'porte des étoiles', 'jupiter', 'warp'];
 function run(raw){
   const c = raw.trim().toLowerCase().replace(/\s+/g, ' ');
-  cmd.value = ''; cmdv.textContent = '';
+  cmd.value = ''; endLure(); cmdv.textContent = '';
   if (!c) return;
   lastCmd = c; glitch = .5; ripple(1);
   const target = c.replace(/^(open|cd|cat|ouvrir|ouvre)\s+/, '').replace(/\/$/, '');
   for (const [href, names] of Object.entries(PAGES)) if (names.includes(target)) { say(['opening ' + target + '...', 'ouverture de ' + target + '...']); return leave(href); }
-  if (GATE_WORDS.includes(target)) { say(["My God, it's full of stars.", "Mon Dieu, c'est plein d'étoiles."]); if (!reduce && !trip) trip = {href:null, t0:t, dur:8.5}; return; }
+  if (GATE_WORDS.includes(target)) { lured(); say(["My God, it's full of stars.", "Mon Dieu, c'est plein d'étoiles."]); if (!reduce && !trip) trip = {href:null, t0:t, dur:8.5}; return; }
   if (LINKS[target]) { say(['opening ' + target + ' in a new tab.', 'ouverture de ' + target + ' dans un nouvel onglet.']); window.open(LINKS[target], '_blank', 'noopener'); return; }
   if (c === 'help' || c === 'aide' || c === '?') return say(['projects, experience, about, github, linkedin, stargate', 'projets, expérience, à propos, github, linkedin, stargate'], ['try:', 'essayez\u00a0:']);
   if (c === 'ls') return say(['projects/  experience/  about.txt  github  linkedin', 'projets/  expérience/  about.txt  github  linkedin']);
@@ -417,9 +417,44 @@ function run(raw){
   for (const [re, line] of EGGS) if (re.test(c)) return say(line);
   say([`${c.slice(0, 18)}: command not found. Type help.`, `${c.slice(0, 18)}\u00a0: commande introuvable. Tapez aide.`]);
 }
-cmd.addEventListener('input', () => { cmdv.textContent = cmd.value; typedAt = t; ripple(.45); });
+
+/* ---------- the invitation: left alone, the monolith types its own way in ---------- */
+// After a while with no input, a line of light flickers down the slab and the prompt slowly types "stargate" in dim
+// amber. Enter accepts it, and so does a tap on the line; any other key clears it. Once per visit.
+const LURE = 'stargate', LURE_AFTER = 10;   // seconds
+let idleAt = 0, lure = null, beckoned = reduce || !!sessionStorage.getItem('lured');
+function lured(){ beckoned = true; sessionStorage.setItem('lured', '1'); }
+function endLure(){ if (lure) { lure = null; face.classList.remove('lure'); cmdv.textContent = cmd.value; } }
+// runs every frame; returns how far the slab has cracked open
+function beckon(){
+  if (!lure) {
+    if (beckoned || !state.menu || trip || cmd.value || t - idleAt < LURE_AFTER) return 0;
+    lured(); lure = {t0:t, n:0}; face.classList.add('lure');
+  }
+  const s = t - lure.t0, n = Math.min(LURE.length, Math.max(0, Math.floor((s - 1.8)/.19) + 1));
+  if (n !== lure.n) { lure.n = n; cmdv.textContent = LURE.slice(0, n); typedAt = t; ripple(.35); }
+  // it strains to open while the word is typed, then again every few seconds
+  const u = s < 3.6 ? s/3.6 : ((s - 3.6) % 7 - 5)/2;
+  return u <= 0 ? 0 : Math.sin(Math.PI*u)*(.62 + .38*Math.sin(s*8)*Math.sin(s*4.7))*.016;
+}
+const invited = () => lure && lure.n > 0 && !cmd.value;
+const lastPointer = [0, 0];
+for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown']) addEventListener(ev, e => {
+  // browsers repeat the last mouse position when the page changes under it: that is not someone moving
+  if (ev === 'pointermove') { if (Math.hypot(e.clientX - lastPointer[0], e.clientY - lastPointer[1]) < 2) return; lastPointer[0] = e.clientX; lastPointer[1] = e.clientY; }
+  idleAt = t;
+}, {capture:true, passive:true});
+{
+  // a finger has no Enter key: a tap on the line accepts, without bringing up the keyboard
+  const line = cmd.parentNode; let touch = false;
+  line.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
+  line.addEventListener('mousedown', e => { if (touch && invited()) e.preventDefault(); });
+  line.addEventListener('click', () => { if (touch && invited()) { cmd.blur(); run(LURE); } });
+}
+
+cmd.addEventListener('input', () => { endLure(); cmdv.textContent = cmd.value; typedAt = t; ripple(.45); });
 cmd.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); run(cmd.value); }
+  if (e.key === 'Enter') { e.preventDefault(); run(invited() ? LURE : cmd.value); }
   else if (e.key === 'ArrowUp' && lastCmd) { e.preventDefault(); cmd.value = cmdv.textContent = lastCmd; }
   else if (e.key === 'Escape') { cmd.value = cmdv.textContent = ''; cmd.blur(); }
   typedAt = t;
@@ -429,6 +464,8 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (trip) { if (!e.repeat && t - trip.t0 > .2 && !/^(Tab|Shift)$/.test(e.key)) { e.preventDefault(); endTrip(); } return; }
   if (!state.menu) { if (e.key !== 'Tab') { e.preventDefault(); skipIntro(); } return; }
+  if (e.key === 'Enter' && invited() && document.activeElement === document.body) { e.preventDefault(); return run(LURE); }   // on a focused link, Enter is the link's
+  if (!/^(Enter|Tab|Shift)$/.test(e.key)) endLure();
   if (e.key.length === 1 && e.key !== ' ' && document.activeElement !== cmd && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) cmd.focus();
 });
 const skipBtn = document.getElementById('skip');
@@ -443,6 +480,7 @@ for (const el of document.querySelectorAll('.ui')) el.addEventListener('pointerd
 let trip = null;
 function leave(href){
   if (trip) return;
+  endLure();
   sessionStorage.setItem('monolith-seen', '1');
   if (reduce) { location.href = href; return; }
   const p = document.createElement('link'); p.rel = 'prefetch'; p.href = href; document.head.append(p);
@@ -452,7 +490,7 @@ function leave(href){
 }
 function endTrip(){
   if (trip.gone) return;
-  if (!trip.href) { trip = null; T0 = t; glitch = 1; return; }
+  if (!trip.href) { trip = null; T0 = idleAt = t; glitch = 1; return; }
   trip.gone = true;
   sessionStorage.setItem('from-gate', '1');
   location.href = trip.href;
@@ -465,7 +503,7 @@ face.addEventListener('click', e => {
   e.preventDefault(); leave(a.getAttribute('href'));
 });
 // coming back with the Back button restores this page from the cache, mid-fade
-addEventListener('pageshow', e => { if (e.persisted) { trip = null; T0 = t; } });
+addEventListener('pageshow', e => { if (e.persisted) { trip = null; T0 = idleAt = t; } });
 
 /* ---------- input ---------- */
 let yaw = 0, pitch = .02, yawVel = 0, zoom = 1, drag = null, touched = false;
@@ -546,7 +584,9 @@ function update(t, dt){
   const who = WHO[fr() ? 1 : 0];
   const w = T < WHO_T0 ? 0 : Math.min(plain(who).length, Math.floor((T - WHO_T0)*WHO_CPS));
   if (w !== state.who) { state.who = w; whoEl.innerHTML = typedHTML(who, w); if (T - WHO_T0 < WHO_LEN/WHO_CPS) last = Math.max(last, T); }
-  if (T >= MENU_T && !state.menu) { state.menu = true; face.classList.add('menu'); skipBtn.hidden = true; showHint(); glitch = 1; ripple(2); }
+  if (T >= MENU_T && !state.menu) { state.menu = true; face.classList.add('menu'); skipBtn.hidden = true; showHint(); glitch = 1; ripple(2); idleAt = t; }
+  if (gateAt && t > gateAt) { gateAt = 0; if (!trip) run(LURE); }
+  const slit = beckon();
   const since = T - last;
   const on = reduce || since < .5 || Math.floor(T*1.8) % 2 === 0;
   // once the terminal is up, the cursor moves down to its prompt
@@ -576,9 +616,9 @@ function update(t, dt){
     GT.travel.value = s*s*5 + s*8; GT.hue.value = trip.href ? .22 + s*.07 : s*.09;
     GT.turn.value = trip.href ? 0 : Math.PI/2*ease((s - 4)/1.6);   // halfway through the long trip the walls become floor and ceiling
     GT.gain.value = 1 + .35*x;
-  }
+  } else if (slit) { GT.travel.value = t*3; GT.hue.value = .25; GT.turn.value = 0; GT.gain.value = 1; }
   document.body.classList.toggle('trip', !!trip);
-  gate.visible = open > 0; GT.open.value = open;
+  GT.open.value = Math.max(open, slit); gate.visible = GT.open.value > 0;
   finish.uniforms.fade.value = fade; finish.uniforms.split.value = .008 + .05*cam;
   glitch = Math.max(0, glitch - dt*2.2);
   faceMat.uniforms.glitch.value = reduce ? 0 : Math.max(glitch*glitch, open*1.2); faceMat.uniforms.time.value = tm;
@@ -651,6 +691,14 @@ function placeFace(){
 // Someone who has already seen the opening in this visit starts at the finished terminal.
 const Q = new URLSearchParams(location.search), DEBUG = Q.has('debug');
 let t = +(Q.get('t') || (sessionStorage.getItem('monolith-seen') && !Q.has('intro') ? MENU_T + 2.6 : 0)), T0 = Q.has('t') ? -9 : t, prev = performance.now();
+// ?stargate, the link to share: a moment with the monolith, then the long flight. The address is cleaned up so that
+// Back and Reload don't fly again.
+let gateAt = 0;
+if (Q.has('stargate')) {
+  t = T0 = MENU_T + 2.6; gateAt = t + 1.6;
+  const rest = new URLSearchParams(Q); rest.delete('stargate');
+  history.replaceState(null, '', location.pathname + (rest.size ? '?' + rest : '') + location.hash);
+}
 if (t >= MENU_T) skipBtn.hidden = true;
 const seen = () => { if (state.menu) sessionStorage.setItem('monolith-seen', '1'); };
 addEventListener('pagehide', seen);
