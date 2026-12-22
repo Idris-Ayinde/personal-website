@@ -8,6 +8,8 @@
   // Coming from the project list, the Moat Finder title already flies into place (a view transition).
   var morphs = /moat-finder/.test(location.pathname) && /projects/.test(document.referrer) && "onpagereveal" in window;
   if (!morphs) root.classList.add("gather");   // CSS fades the heading in by itself, whatever happens below
+  // once only: switching language shows the other heading, which would otherwise start its own fade
+  document.addEventListener("animationend", function (e) { if (e.animationName === "appear") root.classList.remove("gather"); });
 
   // ---- the heading: sample its letters, then fly a star to each sample ----
   function gather() {

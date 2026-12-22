@@ -110,7 +110,7 @@
       }
       vec2 a=A.xy/A.w*res*.5,b=B.xy/B.w*res*.5,d=a-b;float len=length(d),r=size*.5;
       vec2 dir=len>.01?d/len:vec2(1.,0.),side=vec2(-dir.y,dir.x);
-      vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;
+      int v=gl_VertexID&3;vec2 q=vec2(v&1,v>>1)*2.-1.;
       vec2 o=(q.x>0.?a+dir*r:b-dir*r)+side*q.y*r;
       vQ=vec2(q.x>0.?len+r:-r,q.y*r);vL=vec2(len,r);
       vC/=1.+len/(r*14.);
@@ -175,19 +175,27 @@
   var copyProg = prog(FULL, `uniform sampler2D gas;in vec2 uv;out vec4 o;void main(){vec2 p=uv*.5+.5,e=1.1/vec2(textureSize(gas,0));vec4 c=vec4(0.);
     for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)c+=texture(gas,p+vec2(x,y)*e)*float((2-abs(x))*(2-abs(y)));o=c/16.;}`);
 
-  // attrs: [name, size]; each: 1 for one entry per instance
-  function buffer(data, p, attrs, stride, each) {
+  // attrs: [name, size]
+  function buffer(data, p, attrs, stride) {
     var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
     var off = 0;
     attrs.forEach(function (a) {
       var loc = gl.getAttribLocation(p, a[0]);
-      if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, stride * 4, off * 4); if (each) gl.vertexAttribDivisor(loc, 1); }
+      if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, stride * 4, off * 4); }
       off += a[1];
     });
     return vao;
   }
-  var starVao = buffer(pts, starProg, [["pos", 3], ["cl", 1], ["sz", 1]], 5, 1);
+  // Four corners a star in one indexed batch: thousands of tiny instances are very slow without a real GPU.
+  var corners = [], quads = [];
+  for (var i = 0; i < pts.length / 5; i++) {
+    var star = pts.slice(i * 5, i * 5 + 5), v = i * 4;
+    for (var j = 0; j < 4; j++) corners.push.apply(corners, star);
+    quads.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
+  }
+  var starVao = buffer(corners, starProg, [["pos", 3], ["cl", 1], ["sz", 1]], 5);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(quads), gl.STATIC_DRAW);
   var edgeVao = buffer(edges, edgeProg, [["pos", 3], ["along", 1], ["phase", 1], ["cl", 1]], 6);
   var pulseVao = buffer(pulses, pulseProg, [["from", 3], ["to", 3], ["phase", 1], ["cl", 1]], 8);
   var bare = gl.createVertexArray();
@@ -289,7 +297,7 @@
     gl.bindTexture(gl.TEXTURE_2D, gasTex); use(copyProg); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     use(edgeProg, vp, vpWas, t); gl.bindVertexArray(edgeVao); gl.drawArrays(gl.LINES, 0, edges.length / 6);
     if (!reduce) { use(pulseProg, vp, vpWas, t); gl.bindVertexArray(pulseVao); gl.drawArrays(gl.POINTS, 0, pulses.length / 8); }
-    use(starProg, vp, vpWas, t); gl.bindVertexArray(starVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, pts.length / 5);
+    use(starProg, vp, vpWas, t); gl.bindVertexArray(starVao); gl.drawElements(gl.TRIANGLES, quads.length, gl.UNSIGNED_SHORT, 0);
 
     // the words, drawn on a 2D canvas on top
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);

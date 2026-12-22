@@ -428,7 +428,7 @@ function endLure(){ if (lure) { lure = null; face.classList.remove('lure'); cmdv
 // runs every frame; returns how far the slab has cracked open
 function beckon(){
   if (!lure) {
-    if (beckoned || !state.menu || trip || cmd.value || t - idleAt < LURE_AFTER) return 0;
+    if (beckoned || !state.menu || trip || cmd.value || t - idleAt < LURE_AFTER || C.position.z < D/2 + 1) return 0;   // it waits until the face is in view
     lured(); lure = {t0:t, n:0}; face.classList.add('lure');
   }
   const s = t - lure.t0, n = Math.min(LURE.length, Math.max(0, Math.floor((s - 1.8)/.19) + 1));
@@ -496,7 +496,14 @@ function endTrip(){
   location.href = trip.href;
 }
 // a second click or key press during the flight goes straight to the end
-addEventListener('pointerdown', () => { if (trip && t - trip.t0 > .2) endTrip(); });
+addEventListener('pointerdown', () => {
+  if (!trip || t - trip.t0 <= .2) return;
+  endTrip();
+  // the click this press turns into has done its job: on a phone it would still land on a link of the returning face
+  const eat = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+  addEventListener('click', eat, {capture:true, once:true});
+  setTimeout(() => removeEventListener('click', eat, true), 700);
+});
 face.addEventListener('click', e => {
   const a = e.target.closest('a[data-go]');
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -643,7 +650,8 @@ function update(t, dt){
   const nearD = Math.max(TH/(THREE.MathUtils.lerp(.52, .8, tall)*2*TAN), TW/(.82*2*TAN*asp));
   const d = THREE.MathUtils.lerp(wideD, nearD, near)*zoom;
   for (let i = 0; i < 2; i++) lean[i] += (leanTo[i] - lean[i])*Math.min(1, dt*2.5);
-  const a = yaw + lean[0]*.045 + THREE.MathUtils.lerp(.3, .1, near)*(1 - .7*tall) + (reduce ? 0 : THREE.MathUtils.lerp(.16, .06, near)*Math.sin(t*.045));
+  let a = yaw + lean[0]*.045 + THREE.MathUtils.lerp(.3, .1, near)*(1 - .7*tall) + (reduce ? 0 : THREE.MathUtils.lerp(.16, .06, near)*Math.sin(t*.045));
+  a -= (a - 2*Math.PI*Math.round(a/(2*Math.PI)))*ease(cam*4);   // the flight starts from the front, wherever the camera was
   const p = pitch + lean[1]*.012 + (reduce ? 0 : .025*Math.sin(t*.07));
   const eyeY = THREE.MathUtils.lerp(1.1, 1.25, near);
   C.position.set(Math.sin(a)*Math.cos(p)*d, eyeY + Math.sin(p)*d, Math.cos(a)*Math.cos(p)*d);
@@ -703,11 +711,12 @@ if (t >= MENU_T) skipBtn.hidden = true;
 const seen = () => { if (state.menu) sessionStorage.setItem('monolith-seen', '1'); };
 addEventListener('pagehide', seen);
 // If this machine can't keep up, draw fewer pixels: at most two steps down, never back up.
-let slow = 0, frames = 0;
+let slow = 0, frames = 0, stalls = 0;
 function watch(ms){
-  if (ms > 120 || quality < .6) return;   // a pause (hidden tab), not a slow frame
+  stalls = ms > 120 ? stalls + 1 : 0;
+  if ((stalls && stalls < 4) || quality < .6) return;   // a few long frames are a hidden tab or a shader compiling; a run of them is a slow machine
   frames++; slow += ms;
-  if (frames < 60) return;
+  if (frames < 60 && slow < 2500) return;
   if (slow/frames > 20.5) setQuality(quality*.76);
   frames = slow = 0;
 }

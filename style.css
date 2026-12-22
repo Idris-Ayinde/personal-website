@@ -132,6 +132,7 @@ main:focus { outline: none; }
 @media (min-width: 601px) {
   .page { padding-top: 30px; }
   .site-header { position: sticky; top: 0; z-index: 2; padding: 18px 0; margin-bottom: 70px; }
+  main { scroll-margin-top: 90px; }   /* the skip link stops clear of the sticky header */
   /* same soft edges as the shade behind the column, so the bar has no visible box */
   .site-header::before {
     content: "";
@@ -622,6 +623,7 @@ html[lang="fr"] [data-lang="en"] { display: none !important; }
   h2 { margin-top: 32px; break-after: avoid; }
   .index { margin-top: 28px; }
   .item { padding-bottom: 24px; }
+  .item { break-inside: avoid; }   /* a role or project stays whole: its date, title and figures never part */
   .item-head, .item-title, .item-sub, .figures { break-after: avoid; }
   .points li, .entries li, tr { break-inside: avoid; }
   /* browsers drop backgrounds when printing, so do without the dots and lines drawn with them */

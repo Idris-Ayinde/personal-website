@@ -147,6 +147,7 @@ export class Gate extends THREE.Mesh {
         mask=smoothstep(0.,.03,ex)*smoothstep(0.,.03,ey);
         rim=exp(-abs(ex)*9.)*(1.-.75*open)*smoothstep(0.,.03,open);
         if(mask+rim<.004)discard;}
+       else if(open<1.)discard;   // level with the slab or behind it, not flown in: nothing to see yet
        vec2 q=ro.xy-vec2(0.,size.y*.5);float ca=cos(turn),sa=sin(turn);mat2 m=mat2(ca,-sa,sa,ca);q=m*q;vec2 d=m*rd.xy;
        float side=d.x<0.?-1.:1.,t=(side*size.x-q.x)/(abs(d.x)<1e-4?side*1e-4:d.x);
        float deep=max(size.z-ro.z-rd.z*t,0.),v=q.y+d.y*t,u=deep+travel;

@@ -25,6 +25,8 @@ body.drag { cursor: grabbing; }
 #hint.off { opacity: 0; }
 #hint .touch { display: none; }
 body.trip .ui { opacity: 0 !important; pointer-events: none; transition: opacity .3s; }
+/* a click during the flight skips it: it must not land on a link of the faded-out face */
+body.trip #face, body.trip #face * { pointer-events: none !important; }
 @media (hover: none) and (pointer: coarse) { #hint .touch { display: inline; } #hint .mouse { display: none; } }
 #mode { right: 20px; bottom: 22px; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; opacity: .35; pointer-events: none; }
 
