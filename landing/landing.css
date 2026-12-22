@@ -43,6 +43,8 @@ body.trip #face, body.trip #face * { pointer-events: none !important; }
 #face .panel { flex: 1; min-height: 0; overflow: hidden; margin-top: 22px; border-top: 2px solid var(--dim); padding-top: 20px; font-size: 28px; line-height: 1.38; opacity: 0; transition: opacity .8s; }
 #face.menu .panel { opacity: 1; }
 #face .panel p { margin: 0 0 14px; }
+#face .quote { margin: 18px 0 0; padding-left: 18px; border-left: 3px solid var(--dim); font-size: 25px; }
+#face .quote footer { margin-top: 4px; color: #d2924e; }
 #face .ch { display: flex; align-items: baseline; gap: 18px; margin: 0 0 16px; font: 400 27px/1 Jost, "Futura", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--amber); }
 #face .ch span { color: var(--dim); letter-spacing: .12em; min-width: 2.1em; }
 #face .go { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; opacity: 0; transform: translateY(8px); transition: opacity .6s .45s, transform .6s .45s; }
