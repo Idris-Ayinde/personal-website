@@ -77,7 +77,10 @@
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       if (gl.texElementSubImage2D) {
         const key = (window.devicePixelRatio || 1) + '|' + innerWidth + 'x' + innerHeight;
-        if (!L.size || L.key !== key || L.retry) { L.size = sizeOf(L); L.key = key; L.retry = false; }
+        // The picture also shrinks when the canvas is drawn with fewer pixels. If it now has room to move sideways, the
+        // texture is too big for it, and the old picture would show around the new one.
+        const shrunk = L.tex && fitsAt(L.tex, L.el, 1, 0);
+        if (!L.size || L.key !== key || L.retry || shrunk) { L.size = sizeOf(L); L.key = key; L.retry = false; }
         const [w, h] = L.size;
         if (!L.tex || L.tw !== w || L.th !== h) { if (L.tex) gl.deleteTexture(L.tex); L.tex = mkTex(w, h); L.tw = w; L.th = h; }
         noErr(); gl.bindTexture(gl.TEXTURE_2D, L.tex);
