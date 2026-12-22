@@ -6,7 +6,17 @@
   <meta name="theme-color" content="#000000">
   <title>Idris Ayinde</title>
   <meta name="description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232f5d50'/><text x='50' y='67' font-family='Georgia,serif' font-size='52' text-anchor='middle' fill='%23fbf9f4'>IA</text></svg>">
+  <link rel="canonical" href="https://idris-ayinde.github.io/personal-website/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://idris-ayinde.github.io/personal-website/">
+  <meta property="og:title" content="Idris Ayinde">
+  <meta property="og:description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
+  <meta property="og:image" content="https://idris-ayinde.github.io/personal-website/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A black monolith under the Milky Way; its face is an amber terminal reading Hello World.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2305070c'/><text x='50' y='67' font-family='system-ui,sans-serif' font-weight='600' font-size='50' text-anchor='middle' fill='%238fd8bd'>IA</text></svg>">
   <noscript><meta http-equiv="refresh" content="0; url=home.html"></noscript>
   <script>
   // The monolith needs WebGL2. Without it, go straight to the text version of the site.
@@ -45,7 +55,10 @@
 
 <button id="skip" class="ui" type="button"><span data-lang="en">Skip intro</span><span data-lang="fr">Passer l'intro</span></button>
 <button class="lang-toggle ui" type="button" hidden>FR</button>
-<div id="hint" class="ui off"><span data-lang="en">Drag to orbit, scroll to zoom, or type help</span><span data-lang="fr">Faites glisser pour tourner, défilez pour zoomer, ou tapez aide</span></div>
+<div id="hint" class="ui off">
+  <span class="mouse"><span data-lang="en">Drag to orbit, scroll to zoom, or type help</span><span data-lang="fr">Faites glisser pour tourner, défilez pour zoomer, ou tapez aide</span></span>
+  <span class="touch"><span data-lang="en">Drag to orbit, pinch to zoom</span><span data-lang="fr">Glissez pour tourner, pincez pour zoomer</span></span>
+</div>
 
 <script src="landing/html-layer.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>

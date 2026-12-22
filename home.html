@@ -6,13 +6,26 @@
   <meta name="theme-color" content="#05070c">
   <title>Idris Ayinde</title>
   <meta name="description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232f5d50'/><text x='50' y='67' font-family='Georgia,serif' font-size='52' text-anchor='middle' fill='%23fbf9f4'>IA</text></svg>">
+  <link rel="canonical" href="https://idris-ayinde.github.io/personal-website/home.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://idris-ayinde.github.io/personal-website/home.html">
+  <meta property="og:title" content="Idris Ayinde">
+  <meta property="og:description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
+  <meta property="og:image" content="https://idris-ayinde.github.io/personal-website/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A black monolith under the Milky Way; its face is an amber terminal reading Hello World.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2305070c'/><text x='50' y='67' font-family='system-ui,sans-serif' font-weight='600' font-size='50' text-anchor='middle' fill='%238fd8bd'>IA</text></svg>">
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="lang.js"></script>
+  <script src="motion.js"></script>
   <script src="latent.js" defer></script>
 </head>
 <body data-latent="about">
+  <a class="skip" href="#main"><span data-lang="en">Skip to content</span><span data-lang="fr">Aller au contenu</span></a>
   <div class="page">
     <header class="site-header">
       <a class="name" href="index.html">Idris Ayinde</a>
@@ -24,10 +37,13 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
+      <p class="eyebrow"><span data-lang="en">~/about</span><span data-lang="fr">~/à-propos</span></p>
+      <h1>Idris Ayinde</h1>
+      <p class="lede"><span data-lang="en">Data engineer, now exploring machine learning.</span><span data-lang="fr">Ingénieur de données, j'explore l'apprentissage automatique.</span></p>
       <p class="status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span><strong><span data-lang="en">Status:</span><span data-lang="fr">Statut&nbsp;:</span></strong> <span id="status-text" lang="fr">en train de jouer avec les LLM et les réseaux de neurones artificiels</span><span class="cursor" aria-hidden="true">▍</span></span>
+        <span><strong><span data-lang="en">Status:</span><span data-lang="fr">Statut&nbsp;:</span></strong> <span class="status-line"><span><span id="status-text" lang="fr">en train de jouer avec les LLM et les réseaux de neurones artificiels</span><span class="cursor" aria-hidden="true">▍</span></span></span></span>
       </p>
 
       <!-- English -->
@@ -43,7 +59,7 @@
             neural networks and large language models.
           </p>
           <details>
-            <summary>More</summary>
+            <summary><span class="more">More</span><span class="less">Less</span></summary>
             <p>
               At RBC I architected Airflow pipelines that stream data into
               Elasticsearch for real-time analytics, and hardened a high-volume
@@ -54,6 +70,11 @@
               (B.Sc. 2024, Dean's List).
             </p>
           </details>
+          <dl class="figures">
+            <div><dt>production pipelines</dt><dd>50+</dd></div>
+            <div><dt>events a day</dt><dd>50K+</dd></div>
+            <div><dt>less manual SRE work</dt><dd>40%+</dd></div>
+          </dl>
         </section>
 
         <section>
@@ -80,7 +101,7 @@
               <span class="entry-meta">Python · 2022</span>
             </li>
           </ul>
-          <p style="margin-top: 20px;"><a href="projects.html">All projects, with key figures →</a></p>
+          <p class="all"><a href="projects.html">All projects, with key figures →</a></p>
         </section>
 
         <section>
@@ -99,7 +120,7 @@
               <span class="entry-meta">May 2022 – Dec. 2022</span>
             </li>
           </ul>
-          <p style="margin-top: 20px;"><a href="experience.html">Full experience and skills →</a></p>
+          <p class="all"><a href="experience.html">Full experience and skills →</a></p>
         </section>
 
         <section>
@@ -136,7 +157,7 @@
             des réseaux de neurones et des grands modèles de langage.
           </p>
           <details>
-            <summary>Plus</summary>
+            <summary><span class="more">Plus</span><span class="less">Moins</span></summary>
             <p>
               Chez RBC, j'ai conçu l'architecture de pipelines Airflow qui
               diffusent des données en continu vers Elasticsearch pour l'analytique
@@ -149,6 +170,11 @@
               (B.Sc. 2024, liste d'honneur du doyen).
             </p>
           </details>
+          <dl class="figures">
+            <div><dt>pipelines en production</dt><dd>50+</dd></div>
+            <div><dt>événements par jour</dt><dd>50&#8239;000+</dd></div>
+            <div><dt>de travail SRE manuel en moins</dt><dd>&gt;&nbsp;40&nbsp;%</dd></div>
+          </dl>
         </section>
 
         <section>
@@ -175,7 +201,7 @@
               <span class="entry-meta">Python · 2022</span>
             </li>
           </ul>
-          <p style="margin-top: 20px;"><a href="projects.html">Tous les projets, avec les chiffres clés →</a></p>
+          <p class="all"><a href="projects.html">Tous les projets, avec les chiffres clés →</a></p>
         </section>
 
         <section>
@@ -194,7 +220,7 @@
               <span class="entry-meta">mai 2022 – déc. 2022</span>
             </li>
           </ul>
-          <p style="margin-top: 20px;"><a href="experience.html">Expérience complète et compétences →</a></p>
+          <p class="all"><a href="experience.html">Expérience complète et compétences →</a></p>
         </section>
 
         <section>
@@ -231,6 +257,15 @@
       var HOLD = 4000, DELETE_SPEED = 20, TYPE_SPEED = 45;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var i = 0;
+
+      // Hidden copies of every phrase hold the pill at its largest size, so typing never moves the page.
+      phrases.forEach(function (p) {
+        var ghost = document.createElement("span");
+        ghost.className = "ghost";
+        ghost.setAttribute("aria-hidden", "true");
+        ghost.textContent = p.text + "▍";
+        el.parentNode.parentNode.appendChild(ghost);
+      });
 
       function next() {
         i = (i + 1) % phrases.length;
