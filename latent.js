@@ -13,9 +13,9 @@
   // Each cluster: a colour and the words that float in it, in page order. Colours match --c1 to --c5 in style.css.
   var COLORS = [[.30, .62, .52], [.95, .78, .50], [.50, .70, 1.0], [1.0, .52, .40], [.78, .95, .66]];
   var WORDS = {
-    about: [["python", "sql", "data", "engineer"], ["airflow", "kafka", "elasticsearch", "grafana"], ["gaia", "sre", "ansible", "openshift"], ["moat", "buffett", "streamlit"], ["glove", "pca", "vector", "token"]],
-    projects: [["python", "streamlit", "pandas", "yfinance", "sec edgar", "dcf"], ["gensim", "scikit-learn", "glove", "pca", "vector"], ["gaia", "ansible", "iis", "windows", "sre"], ["apriori", "k-means", "python", "cholesterol"]],
-    experience: [["snowflake", "airflow", "openshift", "ansible", "kubernetes", "github actions"], ["kafka", "logstash", "kibana", "dynatrace", "servicenow"], ["magicinfo", "signage", "design docs"], ["code", "camp", "debug"], ["tmu", "java", "c", "sql"]],
+    about: [["python", "sql", "data", "engineer"], ["airflow", "kafka", "elasticsearch", "grafana"], ["gaia", "sre", "ansible", "openshift"], ["moat", "buffett", "streamlit"], ["pytorch", "lora", "flan-t5", "token"]],
+    projects: [["pytorch", "hugging face", "flan-t5", "lora", "rouge", "tokens"], ["gaia", "fastapi", "rest", "iis", "windows", "sre"], ["python", "streamlit", "pandas", "yfinance", "sec edgar", "dcf"]],
+    experience: [["pytorch", "hugging face", "lora", "streamlit", "llm"], ["snowflake", "airflow", "openshift", "ansible", "kubernetes", "github actions"], ["kafka", "logstash", "kibana", "dynatrace", "servicenow"], ["magicinfo", "signage", "design docs"], ["tmu", "java", "c", "sql"]],
     moat: [["moat", "roe", "debt", "margin"], ["buffett", "pricing", "power", "safety"], ["s&p 500", "tsx", "sector"], ["edgar", "yahoo", "finviz", "median"]]
   };
   // a second colour for each nebula, deeper in the gas

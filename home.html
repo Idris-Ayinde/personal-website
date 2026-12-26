@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070c">
   <title>Idris Ayinde</title>
-  <meta name="description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
+  <meta name="description" content="Idris Ayinde is a data engineer moving into ML/AI engineering, with work on data pipelines, LLM fine-tuning, SRE automation, and Moat Finder.">
   <link rel="canonical" href="https://idris-ayinde.github.io/personal-website/home.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://idris-ayinde.github.io/personal-website/home.html">
   <meta property="og:title" content="Idris Ayinde">
-  <meta property="og:description" content="Idris Ayinde is a data engineer who builds data pipelines, automation platforms, and independent projects like Moat Finder.">
+  <meta property="og:description" content="Idris Ayinde is a data engineer moving into ML/AI engineering, with work on data pipelines, LLM fine-tuning, SRE automation, and Moat Finder.">
   <meta property="og:image" content="https://idris-ayinde.github.io/personal-website/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -52,9 +52,9 @@
           <p>
             I'm a data engineer with a background in building scalable data
             platforms at Royal Bank of Canada. As a Senior Data Engineer there, I
-            developed pipelines feeding Grafana and Elasticsearch, and contributed to
-            the design and development of GAIA, an SRE automation platform that
-            significantly reduced manual operational work across teams. Now I'm focused
+            developed pipelines feeding Grafana and Elasticsearch, and helped design
+            and build GAIA, a FastAPI SRE automation platform that cut manual SRE
+            work by more than 40% across multiple teams. Now I'm focused
             on building LLM-powered applications and deepening my understanding of
             neural networks and large language models.
           </p>
@@ -81,24 +81,19 @@
           <h2>Projects</h2>
           <ul class="entries">
             <li>
-              <a class="entry-title" href="moat-finder.html">Moat Finder: a Buffett-style stock screener</a><span class="tag">Completed</span>
-              <span class="entry-desc">Screens the S&amp;P 500 and S&amp;P/TSX Composite and scores each stock against Buffett's principles. It shows the top 10 per sector with plain-English explanations.</span>
-              <span class="entry-meta">Python · Streamlit · SEC EDGAR · <a href="https://moat-finder.streamlit.app/">Live app</a> · <a href="https://github.com/Idris-Ayinde/moat-finder">GitHub</a></span>
+              <a class="entry-title" href="projects.html#flan-t5">LLM fine-tuning for dialogue summarization</a>
+              <span class="entry-desc">Fine-tuned Google's FLAN-T5 on the DialogSum dataset, in full and with LoRA, and built a ROUGE evaluation to compare the models with human-written summaries.</span>
+              <span class="entry-meta">Python · PyTorch · Hugging Face · PEFT/LoRA · <a href="https://github.com/Idris-Ayinde/flan-t5-dialogue-summarization">GitHub</a></span>
             </li>
             <li>
-              <a class="entry-title" href="https://github.com/Idris-Ayinde/machine-learning">Word embeddings and LLMs</a><span class="tag">In progress</span>
-              <span class="entry-desc">Experiments from what I'm learning about neural networks and LLMs. The first one loads GloVe word embeddings and projects them to 2D with PCA, showing how related words cluster together, the same idea behind an LLM's embedding layer.</span>
-              <span class="entry-meta">Python · gensim · scikit-learn · <a href="https://github.com/Idris-Ayinde/machine-learning">GitHub</a></span>
-            </li>
-            <li>
-              <span class="entry-title">GAIA: SRE automation platform</span>
-              <span class="entry-desc">Contributed to the design and development of this platform at RBC. It automates Windows system remediation, IIS certificate renewals, and service account password rotations, substantially reducing manual SRE workload across teams.</span>
+              <a class="entry-title" href="projects.html#gaia">GAIA: SRE automation platform</a>
+              <span class="entry-desc">Helped design and build this FastAPI platform at RBC. It automates Windows remediation, IIS certificate renewals and service account password rotations, with 40%+ less manual SRE work across multiple teams.</span>
               <span class="entry-meta">Royal Bank of Canada · 2024–2025</span>
             </li>
             <li>
-              <span class="entry-title">Medical records analysis: clustering and association rule mining</span>
-              <span class="entry-desc">Used Apriori and K-means on large medical record datasets. The analysis found a clear relationship between patient age and cholesterol levels.</span>
-              <span class="entry-meta">Python · 2022</span>
+              <a class="entry-title" href="moat-finder.html">Moat Finder: a Buffett-style stock screener</a><span class="tag">Completed</span>
+              <span class="entry-desc">Screens the S&amp;P 500 and S&amp;P/TSX Composite and scores each stock against Buffett's principles. It shows the top 10 per sector with plain-English explanations.</span>
+              <span class="entry-meta">Python · Streamlit · SEC EDGAR · <a href="https://moat-finder.streamlit.app/">Live app</a> · <a href="https://github.com/Idris-Ayinde/moat-finder">GitHub</a></span>
             </li>
           </ul>
           <p class="all"><a href="projects.html">All projects, with key figures →</a></p>
@@ -107,6 +102,10 @@
         <section>
           <h2>Experience</h2>
           <ul class="entries">
+            <li>
+              <span class="entry-title">Career Development: ML/AI Projects and DeepLearning.AI Coursework</span>
+              <span class="entry-meta">Nov. 2025 – Present</span>
+            </li>
             <li>
               <span class="entry-title">Senior Data Engineer, Royal Bank of Canada</span>
               <span class="entry-meta">May 2024 – Nov. 2025</span>
@@ -151,8 +150,8 @@
             qu'ingénieur de données principal, j'y ai développé des pipelines
             alimentant Grafana et Elasticsearch. J'ai aussi contribué à la
             conception et au développement de GAIA, une plateforme
-            d'automatisation SRE qui a considérablement réduit le travail
-            opérationnel manuel de plusieurs équipes. Aujourd'hui, je me consacre au développement d'applications
+            d'automatisation SRE en FastAPI qui a réduit de plus de 40&nbsp;% le
+            travail SRE manuel de plusieurs équipes. Aujourd'hui, je me consacre au développement d'applications
             propulsées par les LLM et à l'approfondissement de ma compréhension
             des réseaux de neurones et des grands modèles de langage.
           </p>
@@ -181,24 +180,19 @@
           <h2>Projets</h2>
           <ul class="entries">
             <li>
-              <a class="entry-title" href="moat-finder.html">Moat Finder&nbsp;: un outil de sélection d'actions inspiré de Buffett</a><span class="tag">Terminé</span>
-              <span class="entry-desc">Analyse le S&amp;P 500 et l'indice composé S&amp;P/TSX et note chaque action selon les principes de Buffett. Affiche les 10 meilleures par secteur, avec des explications simples (en anglais).</span>
-              <span class="entry-meta">Python · Streamlit · SEC EDGAR · <a href="https://moat-finder.streamlit.app/">Application en ligne</a> · <a href="https://github.com/Idris-Ayinde/moat-finder">GitHub</a></span>
+              <a class="entry-title" href="projects.html#flan-t5-fr">Affinage d'un LLM pour résumer des dialogues</a>
+              <span class="entry-desc">Affinage de FLAN-T5, un modèle de Google, sur le jeu de données DialogSum, en entier et avec LoRA, et mise en place d'une évaluation ROUGE pour comparer les modèles à des résumés rédigés par des humains.</span>
+              <span class="entry-meta">Python · PyTorch · Hugging Face · PEFT/LoRA · <a href="https://github.com/Idris-Ayinde/flan-t5-dialogue-summarization">GitHub</a></span>
             </li>
             <li>
-              <a class="entry-title" href="https://github.com/Idris-Ayinde/machine-learning">Plongements lexicaux et LLM</a><span class="tag">En cours</span>
-              <span class="entry-desc">Expériences tirées de mon apprentissage des réseaux de neurones et des LLM. La première charge les plongements lexicaux GloVe et les projette en 2D par ACP, montrant comment les mots apparentés se regroupent, le même principe que la couche de plongement d'un LLM.</span>
-              <span class="entry-meta">Python · gensim · scikit-learn · <a href="https://github.com/Idris-Ayinde/machine-learning">GitHub</a></span>
-            </li>
-            <li>
-              <span class="entry-title">GAIA&nbsp;: plateforme d'automatisation SRE</span>
-              <span class="entry-desc">Contribution à la conception et au développement de cette plateforme chez RBC. Elle automatise la remédiation des systèmes Windows, le renouvellement des certificats IIS et la rotation des mots de passe des comptes de service, réduisant considérablement la charge de travail SRE manuelle de plusieurs équipes.</span>
+              <a class="entry-title" href="projects.html#gaia-fr">GAIA&nbsp;: plateforme d'automatisation SRE</a>
+              <span class="entry-desc">Contribution à la conception et au développement de cette plateforme FastAPI chez RBC. Elle automatise la remédiation des systèmes Windows, le renouvellement des certificats IIS et la rotation des mots de passe des comptes de service, avec plus de 40&nbsp;% de travail SRE manuel en moins dans plusieurs équipes.</span>
               <span class="entry-meta">Banque Royale du Canada · 2024–2025</span>
             </li>
             <li>
-              <span class="entry-title">Analyse de dossiers médicaux&nbsp;: partitionnement et règles d'association</span>
-              <span class="entry-desc">Application d'Apriori et des k-moyennes à de grands jeux de données médicales, révélant un lien net entre l'âge des patients et leur taux de cholestérol.</span>
-              <span class="entry-meta">Python · 2022</span>
+              <a class="entry-title" href="moat-finder.html">Moat Finder&nbsp;: un outil de sélection d'actions inspiré de Buffett</a><span class="tag">Terminé</span>
+              <span class="entry-desc">Analyse le S&amp;P 500 et l'indice composé S&amp;P/TSX et note chaque action selon les principes de Buffett. Affiche les 10 meilleures par secteur, avec des explications simples (en anglais).</span>
+              <span class="entry-meta">Python · Streamlit · SEC EDGAR · <a href="https://moat-finder.streamlit.app/">Application en ligne</a> · <a href="https://github.com/Idris-Ayinde/moat-finder">GitHub</a></span>
             </li>
           </ul>
           <p class="all"><a href="projects.html">Tous les projets, avec les chiffres clés →</a></p>
@@ -207,6 +201,10 @@
         <section>
           <h2>Expérience</h2>
           <ul class="entries">
+            <li>
+              <span class="entry-title">Développement professionnel&nbsp;: projets ML/IA et cours DeepLearning.AI</span>
+              <span class="entry-meta">nov. 2025 – aujourd'hui</span>
+            </li>
             <li>
               <span class="entry-title">Ingénieur de données principal, Banque Royale du Canada</span>
               <span class="entry-meta">mai 2024 – nov. 2025</span>
