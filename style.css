@@ -391,6 +391,32 @@ h2 + .index { margin-top: 0; }
 .item-links a { text-decoration: none; }
 .item-links a:hover { text-decoration: underline; }
 
+.item[id] { scroll-margin-top: 80px; }   /* links to a project stop clear of the sticky header */
+
+/* a row of steps joined by arrows (GAIA); the steps stack on narrow screens */
+.flow { margin: 30px 0 0; }
+.flow svg { display: block; width: 100%; height: 54px; overflow: visible; }
+.flow rect { fill: var(--code-bg); stroke: var(--c); stroke-width: 1; }
+.flow text { fill: var(--text); font: 500 14px var(--sans); text-anchor: middle; }
+.flow-arrow { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.flow .s1 { transform: translate(1px, 1px); }
+.flow .s2 { transform: translate(174px, 1px); }
+.flow .s3 { transform: translate(347px, 1px); }
+.flow .s4 { transform: translate(520px, 1px); }
+.flow .a1 { transform: translate(147px, 27px); }
+.flow .a2 { transform: translate(320px, 27px); }
+.flow .a3 { transform: translate(493px, 27px); }
+.flow figcaption { margin-top: 10px; font: 400 13px/1.6 var(--mono); color: var(--muted); }
+@media (max-width: 780px) {
+  .flow svg { height: 300px; }
+  .flow .s2 { transform: translate(1px, 83px); }
+  .flow .s3 { transform: translate(1px, 165px); }
+  .flow .s4 { transform: translate(1px, 247px); }
+  .flow .a1 { transform: translate(72px, 57px) rotate(90deg); }
+  .flow .a2 { transform: translate(72px, 139px) rotate(90deg); }
+  .flow .a3 { transform: translate(72px, 221px) rotate(90deg); }
+}
+
 /* Experience: the same entries strung on a timeline */
 .timeline .item {
   position: relative;

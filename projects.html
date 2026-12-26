@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070c">
   <title>Projects · Idris Ayinde</title>
-  <meta name="description" content="Projects by Idris Ayinde: Moat Finder, a Buffett-style stock screener; word embedding experiments; GAIA, an SRE automation platform at RBC; and medical records analysis.">
+  <meta name="description" content="Projects by Idris Ayinde: fine-tuning FLAN-T5 with LoRA to summarize dialogues; GAIA, an SRE automation platform at RBC; and Moat Finder, a Buffett-style stock screener.">
   <link rel="canonical" href="https://idris-ayinde.github.io/personal-website/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://idris-ayinde.github.io/personal-website/projects.html">
   <meta property="og:title" content="Projects · Idris Ayinde">
-  <meta property="og:description" content="Projects by Idris Ayinde: Moat Finder, a Buffett-style stock screener; word embedding experiments; GAIA, an SRE automation platform at RBC; and medical records analysis.">
+  <meta property="og:description" content="Projects by Idris Ayinde: fine-tuning FLAN-T5 with LoRA to summarize dialogues; GAIA, an SRE automation platform at RBC; and Moat Finder, a Buffett-style stock screener.">
   <meta property="og:image" content="https://idris-ayinde.github.io/personal-website/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,16 +42,69 @@
       <div data-lang="en">
         <p class="eyebrow">~/projects</p>
         <h1>Projects</h1>
-        <p class="lede">Things I've built on my own and at RBC, from a stock screener to an SRE automation platform.</p>
+        <p class="lede">Things I've built on my own and at RBC, from LLM fine-tuning to an SRE automation platform.</p>
 
         <ol class="index">
-          <li class="item">
+          <li class="item" id="flan-t5">
             <div class="item-head">
               <span class="item-no">01</span>
+              <h2 class="item-title">LLM Fine-Tuning for Dialogue Summarization (FLAN-T5, LoRA)</h2>
+              <span class="item-status">2026</span>
+            </div>
+            <p class="item-lede">Long conversations take time to read. I fine-tuned Google's FLAN-T5 to summarize them, both in full and with LoRA.</p>
+            <dl class="figures">
+              <div><dt>parameters in FLAN-T5</dt><dd>248M</dd></div>
+              <div><dt>training dialogues</dt><dd>12,460</dd></div>
+              <div><dt>of the model trained with LoRA</dt><dd>~1.4%</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Compared zero-shot, one-shot and few-shot prompts and generation settings before fine-tuning.</li>
+              <li>Fine-tuned the model on the DialogSum training set with PyTorch and the Hugging Face Trainer.</li>
+              <li>Built a ROUGE evaluation that compares the original, fully fine-tuned and LoRA models with human-written summaries on a sample of test dialogues.</li>
+              <li><strong>Result:</strong> with LoRA, training covered 3.5M parameters, about 1.4% of the model, instead of all 248M.</li>
+            </ul>
+            <p class="item-meta">Python · PyTorch · Hugging Face · PEFT/LoRA</p>
+            <p class="item-links"><a href="https://github.com/Idris-Ayinde/flan-t5-dialogue-summarization">Source ↗</a> <a href="https://github.com/Idris-Ayinde/vector-imaging">Related: GloVe word embeddings in 2D ↗</a></p>
+          </li>
+
+          <li class="item" id="gaia">
+            <div class="item-head">
+              <span class="item-no">02</span>
+              <h2 class="item-title">GAIA: SRE automation platform</h2>
+              <span class="item-status">RBC · 2024–2025</span>
+            </div>
+            <p class="item-lede">Routine server upkeep took SRE teams a lot of manual work. At Royal Bank of Canada, I helped design and build a FastAPI platform that automates it.</p>
+            <dl class="figures">
+              <div><dt>less manual SRE work</dt><dd>40%+</dd></div>
+              <div><dt>routine jobs automated</dt><dd>3</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Takes requests through REST APIs.</li>
+              <li>Remediates Windows systems, renews IIS certificates and rotates service account passwords.</li>
+              <li><strong>Result:</strong> more than 40% less manual SRE work across multiple teams, and lower operating costs.</li>
+            </ul>
+            <figure class="flow">
+              <svg role="img" aria-label="Simplified diagram of GAIA: a request goes to a FastAPI service, which runs automation jobs, which return a result.">
+                <g class="s1"><rect width="142" height="52" rx="8"/><text x="71" y="31">Request</text></g>
+                <path class="flow-arrow a1" d="M0 0H22M16 -5L22 0L16 5"/>
+                <g class="s2"><rect width="142" height="52" rx="8"/><text x="71" y="31">FastAPI service</text></g>
+                <path class="flow-arrow a2" d="M0 0H22M16 -5L22 0L16 5"/>
+                <g class="s3"><rect width="142" height="52" rx="8"/><text x="71" y="31">Automation jobs</text></g>
+                <path class="flow-arrow a3" d="M0 0H22M16 -5L22 0L16 5"/>
+                <g class="s4"><rect width="142" height="52" rx="8"/><text x="71" y="31">Result</text></g>
+              </svg>
+              <figcaption>Simplified diagram</figcaption>
+            </figure>
+            <p class="item-meta">FastAPI · REST APIs</p>
+          </li>
+
+          <li class="item" id="moat-finder">
+            <div class="item-head">
+              <span class="item-no">03</span>
               <h2 class="item-title"><a class="to-moat" href="moat-finder.html">Moat Finder</a></h2>
               <span class="item-status">Completed</span>
             </div>
-            <p class="item-lede">A Buffett-style stock screener for the S&amp;P&nbsp;500 and the S&amp;P/TSX Composite that explains every pick in plain English.</p>
+            <p class="item-lede">Buffett's rules for picking stocks are easy to say and hard to apply at scale. This screener applies them to the S&amp;P&nbsp;500 and the S&amp;P/TSX Composite.</p>
             <dl class="figures">
               <div><dt>score for every company</dt><dd>0–100</dd></div>
               <div><dt>of financial history</dt><dd>10 yrs</dd></div>
@@ -62,66 +115,11 @@
               <li>Values each stock with a 10-year discounted cash flow model.</li>
               <li>Cross-checks Yahoo Finance, SEC EDGAR, Google Finance and Finviz, and flags where they disagree.</li>
               <li>A rule-based chat assistant answers questions about the results, with no AI model or API keys.</li>
+              <li>Runs on a GitHub Actions schedule and has pytest tests.</li>
+              <li><strong>Result:</strong> a live app that explains every pick in plain English.</li>
             </ul>
-            <p class="item-meta">Python · Streamlit · pandas · SEC EDGAR</p>
+            <p class="item-meta">Python · Streamlit · pandas · SEC EDGAR · GitHub Actions · pytest</p>
             <p class="item-links"><a href="moat-finder.html">Read the write-up →</a> <a href="https://moat-finder.streamlit.app/">Live app ↗</a> <a href="https://github.com/Idris-Ayinde/moat-finder">Source ↗</a></p>
-          </li>
-
-          <li class="item">
-            <div class="item-head">
-              <span class="item-no">02</span>
-              <h2 class="item-title">Word embeddings and LLMs</h2>
-              <span class="item-status">In progress</span>
-            </div>
-            <p class="item-lede">Experiments from what I'm learning about neural networks and large language models.</p>
-            <dl class="figures">
-              <div><dt>word embeddings</dt><dd>GloVe</dd></div>
-              <div><dt>after a PCA projection</dt><dd>2D</dd></div>
-            </dl>
-            <ul class="points">
-              <li>Loads GloVe word embeddings with gensim.</li>
-              <li>Projects them to 2D with PCA, so related words visibly cluster together.</li>
-              <li>The same idea as the embedding layer at the start of an LLM.</li>
-            </ul>
-            <p class="item-meta">Python · gensim · scikit-learn</p>
-            <p class="item-links"><a href="https://github.com/Idris-Ayinde/machine-learning">Source on GitHub ↗</a></p>
-          </li>
-
-          <li class="item">
-            <div class="item-head">
-              <span class="item-no">03</span>
-              <h2 class="item-title">GAIA: SRE automation platform</h2>
-              <span class="item-status">RBC · 2024–25</span>
-            </div>
-            <p class="item-lede">An SRE automation platform I helped design and build at Royal Bank of Canada.</p>
-            <dl class="figures">
-              <div><dt>less manual SRE work</dt><dd>40%+</dd></div>
-              <div><dt>routine jobs automated</dt><dd>3</dd></div>
-            </dl>
-            <ul class="points">
-              <li>Remediates Windows systems.</li>
-              <li>Renews IIS certificates.</li>
-              <li>Rotates service account passwords.</li>
-              <li>Lowered operating costs for several teams.</li>
-            </ul>
-            <p class="item-meta">Royal Bank of Canada · 2024–2025</p>
-          </li>
-
-          <li class="item">
-            <div class="item-head">
-              <span class="item-no">04</span>
-              <h2 class="item-title">Medical records analysis</h2>
-              <span class="item-status">2022</span>
-            </div>
-            <p class="item-lede">Clustering and association rule mining on large medical record datasets.</p>
-            <dl class="figures">
-              <div><dt>clustering</dt><dd>K-means</dd></div>
-              <div><dt>association rules</dt><dd>Apriori</dd></div>
-            </dl>
-            <ul class="points">
-              <li>Found a clear relationship between patient age and cholesterol levels.</li>
-            </ul>
-            <p class="item-meta">Python · 2022</p>
           </li>
         </ol>
       </div>
@@ -130,16 +128,69 @@
       <div data-lang="fr">
         <p class="eyebrow">~/projets</p>
         <h1>Projets</h1>
-        <p class="lede">Ce que j'ai construit seul et chez RBC, d'un outil de sélection d'actions à une plateforme d'automatisation SRE.</p>
+        <p class="lede">Ce que j'ai construit seul et chez RBC, de l'affinage d'un LLM à une plateforme d'automatisation SRE.</p>
 
         <ol class="index">
-          <li class="item">
+          <li class="item" id="flan-t5-fr">
             <div class="item-head">
               <span class="item-no">01</span>
+              <h2 class="item-title">Affinage d'un LLM pour résumer des dialogues (FLAN-T5, LoRA)</h2>
+              <span class="item-status">2026</span>
+            </div>
+            <p class="item-lede">Les longues conversations prennent du temps à lire. J'ai affiné FLAN-T5, un modèle de Google, pour les résumer, d'abord en entier, puis avec LoRA.</p>
+            <dl class="figures">
+              <div><dt>de paramètres dans FLAN-T5</dt><dd>248&nbsp;M</dd></div>
+              <div><dt>dialogues d'entraînement</dt><dd>12&#8239;460</dd></div>
+              <div><dt>du modèle entraîné avec LoRA</dt><dd>~1,4&nbsp;%</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Comparaison de requêtes sans exemple, avec un seul et avec plusieurs exemples (zero-shot, one-shot, few-shot), et de réglages de génération, avant l'affinage.</li>
+              <li>Affinage du modèle sur le jeu d'entraînement DialogSum avec PyTorch et le Trainer de Hugging Face.</li>
+              <li>Mise en place d'une évaluation ROUGE qui compare le modèle d'origine, le modèle entièrement affiné et le modèle LoRA à des résumés rédigés par des humains, sur un échantillon de dialogues de test.</li>
+              <li><strong>Résultat&nbsp;:</strong> avec LoRA, l'entraînement a porté sur 3,5&nbsp;millions de paramètres, soit environ 1,4&nbsp;% du modèle, au lieu des 248&nbsp;millions.</li>
+            </ul>
+            <p class="item-meta">Python · PyTorch · Hugging Face · PEFT/LoRA</p>
+            <p class="item-links"><a href="https://github.com/Idris-Ayinde/flan-t5-dialogue-summarization">Code source ↗</a> <a href="https://github.com/Idris-Ayinde/vector-imaging">À voir aussi&nbsp;: plongements lexicaux GloVe en 2D ↗</a></p>
+          </li>
+
+          <li class="item" id="gaia-fr">
+            <div class="item-head">
+              <span class="item-no">02</span>
+              <h2 class="item-title">GAIA&nbsp;: plateforme d'automatisation SRE</h2>
+              <span class="item-status">RBC · 2024–2025</span>
+            </div>
+            <p class="item-lede">L'entretien courant des serveurs demandait beaucoup de travail manuel aux équipes SRE. À la Banque Royale du Canada, j'ai contribué à concevoir et à développer une plateforme FastAPI qui l'automatise.</p>
+            <dl class="figures">
+              <div><dt>de travail SRE manuel en moins</dt><dd>&gt;&nbsp;40&nbsp;%</dd></div>
+              <div><dt>tâches courantes automatisées</dt><dd>3</dd></div>
+            </dl>
+            <ul class="points">
+              <li>Reçoit les requêtes par des API REST.</li>
+              <li>Remédie aux problèmes des systèmes Windows, renouvelle les certificats IIS et assure la rotation des mots de passe des comptes de service.</li>
+              <li><strong>Résultat&nbsp;:</strong> plus de 40&nbsp;% de travail SRE manuel en moins dans plusieurs équipes, et des coûts d'exploitation réduits.</li>
+            </ul>
+            <figure class="flow">
+              <svg role="img" aria-label="Schéma simplifié de GAIA&nbsp;: une requête arrive à un service FastAPI, qui lance des automatisations, qui renvoient un résultat.">
+                <g class="s1"><rect width="142" height="52" rx="8"/><text x="71" y="31">Requête</text></g>
+                <path class="flow-arrow a1" d="M0 0H22M16 -5L22 0L16 5"/>
+                <g class="s2"><rect width="142" height="52" rx="8"/><text x="71" y="31">Service FastAPI</text></g>
+                <path class="flow-arrow a2" d="M0 0H22M16 -5L22 0L16 5"/>
+                <g class="s3"><rect width="142" height="52" rx="8"/><text x="71" y="31">Automatisations</text></g>
+                <path class="flow-arrow a3" d="M0 0H22M16 -5L22 0L16 5"/>
+                <g class="s4"><rect width="142" height="52" rx="8"/><text x="71" y="31">Résultat</text></g>
+              </svg>
+              <figcaption>Schéma simplifié</figcaption>
+            </figure>
+            <p class="item-meta">FastAPI · API REST</p>
+          </li>
+
+          <li class="item" id="moat-finder-fr">
+            <div class="item-head">
+              <span class="item-no">03</span>
               <h2 class="item-title"><a class="to-moat" href="moat-finder.html">Moat Finder</a></h2>
               <span class="item-status">Terminé</span>
             </div>
-            <p class="item-lede">Un outil de sélection d'actions inspiré de Buffett pour le S&amp;P&nbsp;500 et l'indice composé S&amp;P/TSX, qui explique chaque choix en langage clair.</p>
+            <p class="item-lede">Les règles de Buffett pour choisir des actions sont faciles à énoncer, mais difficiles à appliquer à grande échelle. Cet outil les applique au S&amp;P&nbsp;500 et à l'indice composé S&amp;P/TSX.</p>
             <dl class="figures">
               <div><dt>note pour chaque société</dt><dd>0–100</dd></div>
               <div><dt>d'historique financier</dt><dd>10&nbsp;ans</dd></div>
@@ -150,66 +201,11 @@
               <li>Évalue chaque action avec un modèle de flux de trésorerie actualisés sur 10&nbsp;ans.</li>
               <li>Recoupe Yahoo Finance, SEC EDGAR, Google Finance et Finviz, et signale leurs écarts.</li>
               <li>Un assistant de clavardage à base de règles répond aux questions sur les résultats, sans modèle d'IA ni clé d'API.</li>
+              <li>S'exécute automatiquement selon un calendrier GitHub Actions et comporte des tests pytest.</li>
+              <li><strong>Résultat&nbsp;:</strong> une application en ligne qui explique chaque choix en langage clair (en anglais).</li>
             </ul>
-            <p class="item-meta">Python · Streamlit · pandas · SEC EDGAR</p>
+            <p class="item-meta">Python · Streamlit · pandas · SEC EDGAR · GitHub Actions · pytest</p>
             <p class="item-links"><a href="moat-finder.html">Lire la présentation →</a> <a href="https://moat-finder.streamlit.app/">Application en ligne ↗</a> <a href="https://github.com/Idris-Ayinde/moat-finder">Code source ↗</a></p>
-          </li>
-
-          <li class="item">
-            <div class="item-head">
-              <span class="item-no">02</span>
-              <h2 class="item-title">Plongements lexicaux et LLM</h2>
-              <span class="item-status">En cours</span>
-            </div>
-            <p class="item-lede">Des expériences tirées de mon apprentissage des réseaux de neurones et des grands modèles de langage.</p>
-            <dl class="figures">
-              <div><dt>plongements lexicaux</dt><dd>GloVe</dd></div>
-              <div><dt>après une projection par ACP</dt><dd>2D</dd></div>
-            </dl>
-            <ul class="points">
-              <li>Charge les plongements lexicaux GloVe avec gensim.</li>
-              <li>Les projette en 2D par ACP, si bien que les mots apparentés se regroupent visiblement.</li>
-              <li>Le même principe que la couche de plongement au début d'un LLM.</li>
-            </ul>
-            <p class="item-meta">Python · gensim · scikit-learn</p>
-            <p class="item-links"><a href="https://github.com/Idris-Ayinde/machine-learning">Code source sur GitHub ↗</a></p>
-          </li>
-
-          <li class="item">
-            <div class="item-head">
-              <span class="item-no">03</span>
-              <h2 class="item-title">GAIA&nbsp;: plateforme d'automatisation SRE</h2>
-              <span class="item-status">RBC · 2024–2025</span>
-            </div>
-            <p class="item-lede">Une plateforme d'automatisation SRE que j'ai contribué à concevoir et à développer à la Banque Royale du Canada.</p>
-            <dl class="figures">
-              <div><dt>de travail SRE manuel en moins</dt><dd>&gt;&nbsp;40&nbsp;%</dd></div>
-              <div><dt>tâches courantes automatisées</dt><dd>3</dd></div>
-            </dl>
-            <ul class="points">
-              <li>Remédiation des systèmes Windows.</li>
-              <li>Renouvellement des certificats IIS.</li>
-              <li>Rotation des mots de passe des comptes de service.</li>
-              <li>Coûts d'exploitation réduits pour plusieurs équipes.</li>
-            </ul>
-            <p class="item-meta">Banque Royale du Canada · 2024–2025</p>
-          </li>
-
-          <li class="item">
-            <div class="item-head">
-              <span class="item-no">04</span>
-              <h2 class="item-title">Analyse de dossiers médicaux</h2>
-              <span class="item-status">2022</span>
-            </div>
-            <p class="item-lede">Partitionnement et extraction de règles d'association sur de grands jeux de données médicales.</p>
-            <dl class="figures">
-              <div><dt>partitionnement</dt><dd>k-moyennes</dd></div>
-              <div><dt>règles d'association</dt><dd>Apriori</dd></div>
-            </dl>
-            <ul class="points">
-              <li>A révélé un lien net entre l'âge des patients et leur taux de cholestérol.</li>
-            </ul>
-            <p class="item-meta">Python · 2022</p>
           </li>
         </ol>
       </div>
