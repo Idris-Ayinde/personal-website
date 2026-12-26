@@ -6,7 +6,7 @@ Source for my personal site: a static HTML/CSS site with no build step.
 - `landing/`: the landing page's scene, effects (water, sun shafts, the Star Gate), styles and HTML-in-Canvas bridge
 - `home.html`: about: bio, projects, experience, links (also the text version of the landing page)
 - `projects.html`: projects with key figures
-- `experience.html`: experience timeline, education and skills
+- `experience.html`: experience timeline, education, certifications and skills
 - `moat-finder.html`: write-up of [Moat Finder](https://github.com/Idris-Ayinde/moat-finder)
 - `style.css`, `latent.js` and `motion.js`: styles, the starfield background and the foreground motion of the content pages
 - `og.jpg`: preview image for shared links
